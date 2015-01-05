@@ -1,4 +1,3 @@
 # Ember.js Tutorial
 
-* [Getting Started](Ember-Tutorial)
-*
+* [Getting Started](Getting-Started)
