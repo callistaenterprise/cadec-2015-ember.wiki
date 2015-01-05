@@ -6,3 +6,4 @@
 * [DS - Fixtures and Adapters](Fixtures-and-Adapters)
 * [Router, Routes and Templates](Router-Routes-and-Templates)
 * [Page navigation](Page-Navigation)
+* [Actions](Actions)
