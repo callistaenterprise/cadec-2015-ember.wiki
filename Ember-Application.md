@@ -1,0 +1,1 @@
+here we will talk about and exercise core concepts of Ember application walk-through convention over configuration
