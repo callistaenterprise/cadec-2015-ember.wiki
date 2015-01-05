@@ -1,1 +1,3 @@
-Welcome to the cadec-2015-ember wiki!
+Welcome to the Ember tutorial wiki!
+
+[Let's get started!](wiki/Getting-Started)
