@@ -4,4 +4,5 @@ here we will talk about and exercise
 * core concepts of Ember application === convention over configuration
 * walk through project structure
 * explain buzzwords: pods, resolver
+* note that initializers are loaded automatically by ember-cli 
 * do some simple tests with ember-cli
