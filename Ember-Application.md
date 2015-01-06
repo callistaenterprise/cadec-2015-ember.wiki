@@ -6,3 +6,5 @@ here we will talk about and exercise
 * explain buzzwords: pods, resolver
 * note that initializers are loaded automatically by ember-cli 
 * do some simple tests with ember-cli
+
+good to reference this page <http://www.ember-cli.com/#naming-conventions>
