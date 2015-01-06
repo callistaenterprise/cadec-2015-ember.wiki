@@ -1,6 +1,6 @@
 Welcome to the cadec-2015-ember wiki!
 
-# Ember Tutorial - Single Page application
+# Ember Tutorial - Single Page Application
 **Created by: Jonas Behmer, Stephen White, Sedina Oruc**
 
 
