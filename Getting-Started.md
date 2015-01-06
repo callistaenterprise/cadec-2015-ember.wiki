@@ -24,7 +24,7 @@ Once you have Node.js installed, you can get and globally install ember-cli by o
     $ npm install -g ember-cli
 
 #### Bower
-Ember CLI uses the Bower package manager, making it easy to keep your front-end dependencies up to date. NPM is used to manage internal dependencies. So you need to get and globally install [Bower](bower.io), to do so you can simply run following command in your command prompt:
+Ember CLI uses the Bower package manager, making it easy to keep your front-end dependencies up to date. [npm](http://npmjs.org) is used to manage internal dependencies. So you need to get and globally install [Bower](http://bower.io), to do so you can simply run following command in your command prompt:
 
      $ npm install -g bower
 
