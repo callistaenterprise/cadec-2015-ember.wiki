@@ -16,7 +16,7 @@ Verify your node installation by running following commands in your command prom
     $ npm help
 
 
-#### ember-cli
+#### Ember CLI
 Ember CLI is an Ember.js command line utility which provides a fast asset pipeline powered by broccoli and strong conventional project structure. For further reading about ember-cli visit [this](http://www.ember-cli.com) link.
 
 Once you have Node.js installed, you can get and globally install ember-cli by opening up a command prompt and running:
@@ -24,9 +24,15 @@ Once you have Node.js installed, you can get and globally install ember-cli by o
     $ npm install -g ember-cli
 
 #### Bower
-Ember CLI uses the Bower package manager, making it easy to keep your front-end dependencies up to date. [npm](http://npmjs.org) is used to manage internal dependencies. So you need to get and globally install [Bower](http://bower.io), to do so you can simply run following command in your command prompt:
+Bower is a package manager for the web. Bower makes it easy to manage dependencies in your application including Ember and Ember Data.
+Ember CLI uses the Bower package manager, making it easy to keep your front-end dependencies up to date.
+So you need to get and globally install [Bower](http://bower.io), to do so you can simply run following command in your command prompt:
 
      $ npm install -g bower
+
+### Git
+Git is a free and open source distributed version control system. During this tutorial you will need Git for following reasons: to get code from our Github repository and to be able to run Bower. 
+Download and install Git for your operating system from [here](http://git-scm.com/).
 
 ### Chrome
 For testing, debugging and code-inspecting in this tutorial we will be using Google's browser [Chrome](https://www.google.com/chrome/browser/desktop). 
