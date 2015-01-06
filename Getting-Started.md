@@ -1,23 +1,25 @@
 Welcome to the cadec-2015-ember wiki!
 
 # Ember Tutorial
-**Skapad av : Jonas Behmer, Stephen White, Sedina Oruc**
+**Created by: Jonas Behmer, Stephen White, Sedina Oruc**
 
-describe infrastructure setup with ember-cli generator, node-npm and bower
 
 ## Single-page application
-_If you download the Ember Starter Kit, you can use Ember in a manner similar to other JavaScript libraries. With this approach, you'll use global constants to refer to all of your classes and script tags to hold templates. This might be okay when you're first getting started, but globals quickly make things more confusing when you introduce a codebase to a team. It also means you're on your own if you want to use CSS preprocessing like Less or Sass, minify code, compress images, et cetera. This article does not use this approach, so if you want to read more about it I recommend checking out the Ember Guides._
+_Add short intro for the way of working and the target app that we will build during the tutorial_
 
 ### Node.js
 The way we recommend using Ember is via the ember-cli utility. It requires **[node.js](http://nodejs.org/download)**, which you can get by downloading and running the installer for your platform. There are some [additional tips for Windows users](http://www.ember-cli.com/#solving-performance-issues-on-windows).
 
-Verify your node installation by running this command in your command prompt:
+Verify your node installation by running following commands in your command prompt:
 
     $ node -v
+    $ npm help
 
 
 #### ember-cli
-Once you have node installed, you can get **[ember-cli](http://www.ember-cli.com)** by opening up a command prompt and running:
+Ember CLI is an Ember.js command line utility which provides a fast asset pipeline powered by broccoli and strong conventional project structure. For further reading about ember-cli visit [this](http://www.ember-cli.com) link.
+
+Once you have Node.js installed, you can get and globally install ember-cli by opening up a command prompt and running:
 
     $ npm install -g ember-cli
 
