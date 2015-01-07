@@ -45,5 +45,11 @@ ember-cli will automatically create 2 files, post.js and post-test.js, with the 
 ![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
 
 #### 4.2 Pull data into DS
+The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Let's find and pull in the fixture data that we have bound to our _post_ model.
+Type following into your Chrome-DeveloperTools-Console:
 
+     store = Exercise1.__container__.lookup('store:main');
+     allPosts = store.find('post');
+
+As the result you should be able to se the fixture data as on the picture below
 ![](https://cloud.githubusercontent.com/assets/2729161/5647590/acac9300-9687-11e4-81c6-cb666af4c032.png)
