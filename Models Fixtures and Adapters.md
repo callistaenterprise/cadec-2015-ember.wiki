@@ -25,8 +25,8 @@ To create a model with ember-cli is as simple as issuing following command
 
 With this command we are simply telling ember-cli that we want to use the predefined generator for model and and that we want to name the new model "post".
 
-ember-cli will automatically create 2 files, post.js and post-test.js, with the skeleton code.
-**_models/post.js_** should contain following code:
+ember-cli will automatically create 2 files for us, _app/models/post.js_ and _tests/unit/models/post-test.js_, with the skeleton code.
+**_app/models/post.js_** should contain following code:
 
       import DS from 'ember-data';
 
@@ -35,8 +35,8 @@ ember-cli will automatically create 2 files, post.js and post-test.js, with the 
       });
 
 
-### 3. Add properties to **_post_** model with Fixtures
-Edit _models/post.js_ by adding _title_ and _body_ properties + fixture data
+### 3. Add properties to **_post.js_** model with "Fixtures"
+Edit _app/models/post.js_ by adding _title_ and _body_ properties + fixture data
 
      import DS from 'ember-data';
 
@@ -58,9 +58,25 @@ Edit _models/post.js_ by adding _title_ and _body_ properties + fixture data
      export default Post;
 
 
+### 4. Create "Fixture" adapter
+
+Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdapter provides an in memory browser store and is mostly useful for testing and development. 
+
+Let's create a fixture adapter for the _post_ model using ember-cli, you simply need to issue following command:
+
+      $ ember g adapter post
+
+You will find the newly created adapter under _app/adapters/_
+Edit _app/adapters/post.js_ by changing the type of it:
+
+     import DS from 'ember-data';
+
+     export default DS.FixtureAdapter.extend({
+     });
+
 ### 4. Inspect in Chrome with Ember Inspector
 
-#### 4.1 Ensure that DataStore contains _post_ model
+#### 4.1 Ensure that DataStore contains _post_ model/entity
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
 
