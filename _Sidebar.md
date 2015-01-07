@@ -5,4 +5,4 @@
 * [DS - Models, Fixtures and Adapters](Models-Fixtures-and-Adapters)
 * [Routes, Templates and Controllers](Routes-Templates-Controllers)
 * [Page navigation](Page-Navigation)
-* [Ember Components](Components)
+* [Ember Components](Ember-Components)
