@@ -39,4 +39,11 @@ ember-cli will automatically create 2 files, post.js and post-test.js, with the 
 
 
 ### 4. Inspect in Chrome with Ember Inspector
+
+#### 4.1 Ensure that DataStore contains _post_ model
+
 ![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
+
+#### 4.2 Pull data into DS
+
+![](https://cloud.githubusercontent.com/assets/2729161/5647590/acac9300-9687-11e4-81c6-cb666af4c032.png)
