@@ -3,10 +3,13 @@ In this exercise you will become a friend with the big "M" in the MVC pattern.
 ???Adapters???
 
 
-### Checkout **Exercise1** from Github
+### 1. Checkout **Exercise1** from Github
 
 
-### Create Model with **ember-cli**
+### 2. Create Model with **ember-cli**
+Open up a command prompt and step into _Exercise1_ directory. You should see following contents
+
+
 To create a model with ember-cli is as simple as issuing following command 
 
      $ ember g model post
@@ -16,4 +19,7 @@ With this command we are simply telling ember-cli that we want to use the predef
 ember-cli will automatically create 2 files, post.js and post-unit.js, with the skeletton code.
 
 
-### Implement **_post_** model with Fixtures
+### 3. Implement **_post_** model with Fixtures
+
+
+### 4. Inspect in Chrome with Ember Inspector
