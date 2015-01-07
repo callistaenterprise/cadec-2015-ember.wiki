@@ -6,6 +6,16 @@ In this exercise you will become a friend with the big "M" in the MVC pattern.
 ### 1. Checkout **Exercise1** from Github
 
 
+### 2. Install npm and bower dependencies
+Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
+Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
+
+     $ npm install
+     $ bower install
+
+As a result you will now see 2 new folders under your Exercise1: node_modules and bower_components
+
+
 ### 2. Create Model with **ember-cli**
 Open up a command prompt and step into _Exercise1_ directory. You should see following contents
 
