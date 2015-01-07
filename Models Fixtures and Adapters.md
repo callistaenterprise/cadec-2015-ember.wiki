@@ -23,6 +23,12 @@ As a result you will now see 2 new folders under your Exercise1: node_modules an
 
 
 ### 2. Create Model with **ember-cli**
+EmberData is a library that manages finding models, making changes, and saving them back to the server.
+
+A model is a class that defines the properties and behavior of the data presented to the user. Anything that the user expects to see if they leave your app and come back later (or if they refresh the page) should be represented by a model.
+
+For our BlogPost application we will need to define a model that will use to describe our Blog-post records.
+
 Open up a command prompt and step into _Exercise1_ directory. You should see following contents
 ![](https://cloud.githubusercontent.com/assets/2729161/5646489/318b7a88-967d-11e4-8b0c-b220412c1958.png)
 
