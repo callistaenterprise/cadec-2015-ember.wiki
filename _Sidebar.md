@@ -3,6 +3,6 @@
 * [Getting Started](Getting-Started)
 * [Ember Application](Ember-Application)
 * [DS - Models, Fixtures and Adapters](Models-Fixtures-and-Adapters)
-* [Router, Routes and Templates](Router-Routes-and-Templates)
+* [Routes, Templates and Controllers](Routes-Templates-Controllers)
 * [Page navigation](Page-Navigation)
-* [Actions](Actions)
+* [Ember Components](Components)
