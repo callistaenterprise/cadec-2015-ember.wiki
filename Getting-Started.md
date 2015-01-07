@@ -16,13 +16,25 @@ Verify your node installation by running following commands in your command prom
 
     $ node -v
     $ npm help
-#### 1.1 Ember CLI
+#### 1.1 Setup Node.js and Npm behind a corporate web proxy
+For those who are behind a corporate web proxy, setting up Node.js and using npm must include proxy configuration settings. Npm uses a configuration file and it can be added to via the command line.
+
+To configure npm with your corporate proxy settings use following command-patterns in your command prompt( Observe! "login", "pass", "host" and "port" mu be replaced with your data):
+      
+      $ npm config set proxy http://login:pass@host:port
+      $ npm config set https-proxy http://login:pass@host:port
+
+Verify your settings by running:
+
+     $ npm config get proxy
+
+#### 1.2 Ember CLI
 Ember CLI is an Ember.js command line utility which provides a fast asset pipeline powered by broccoli and strong conventional project structure. For further reading about ember-cli visit [this](http://www.ember-cli.com) link.
 
 Once you have Node.js installed, you can get and globally install ember-cli by opening up a command prompt and running:
 
     $ npm install -g ember-cli
-#### 1.2 Bower
+#### 1.3 Bower
 Bower is a package manager for the web. Bower makes it easy to manage dependencies in your application including Ember and Ember Data.
 Ember CLI uses the Bower package manager, making it easy to keep your front-end dependencies up to date.
 So you need to get and globally install [Bower](http://bower.io), to do so you can simply run following command in your command prompt:
