@@ -35,7 +35,27 @@ ember-cli will automatically create 2 files, post.js and post-test.js, with the 
       });
 
 
-### 3. Implement **_post_** model with Fixtures
+### 3. Add properties to **_post_** model with Fixtures
+Edit _models/post.js_ by adding _title_ and _body_ properties + fixture data
+
+     import DS from 'ember-data';
+
+     var Post = DS.Model.extend({
+       title: DS.attr('string'),
+       body: DS.attr('string')
+     });
+
+     Post.reopenClass({
+       FIXTURES: [
+         {'id':'1', 'title':'Stephens Blog', 'body':'Ember Rocks!'},
+         {'id':'2', 'title':'Jonases Blog', 'body':'A host, of golden daffodils'},
+         {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud'}
+       ]
+
+     });
+
+
+     export default Post;
 
 
 ### 4. Inspect in Chrome with Ember Inspector
