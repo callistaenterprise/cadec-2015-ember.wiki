@@ -1,6 +1,5 @@
 In this exercise you will become a friend with the big "M" in the MVC pattern. 
 
-???Adapters???
 
 
 ### 1. Checkout **Exercise1** from Github
