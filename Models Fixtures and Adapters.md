@@ -14,10 +14,11 @@ Assuming that npm proxy settings are properly configured, you should be able to 
      $ bower install
 
 As a result you will now see 2 new folders under your Exercise1: node_modules and bower_components
-![](https://cloud.githubusercontent.com/assets/2729161/5646543/d72c548a-967d-11e4-9c5a-13aa257002f1.png)
+
+
 ### 2. Create Model with **ember-cli**
 Open up a command prompt and step into _Exercise1_ directory. You should see following contents
-
+![](https://cloud.githubusercontent.com/assets/2729161/5646489/318b7a88-967d-11e4-8b0c-b220412c1958.png)
 
 To create a model with ember-cli is as simple as issuing following command 
 
