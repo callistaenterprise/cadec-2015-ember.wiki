@@ -2,7 +2,7 @@ Welcome to the Ember tutorial wiki!
 
 [Let's get started!](wiki/Getting-Started)
 
-Agenda:
+## Agenda
 1. JB - _Presentation_Introduction(Background theory): 15 min
 
 2. SO - Setup environment (node, ember-cli, bower, git): 15-30 min
@@ -15,10 +15,19 @@ Agenda:
 
 6. SO - _Presentation_Theory for Routes, Templates and Controllers: 5 min
 
-7. SO - _Exercise_Routes, Templates and Controllers: 15 min
+7. SO - _Exercise_Routes, Templates and Controllers(first visualisation of data in the view): 15 min 
 
 8. XX - _Presentation_Theory for Create Post and Comments(Page transition, Routing etc.): 5 min
 
 9. XX - _Exercise_Create Post and Comments(Page transition, Routing etc.): 30 min
 
-10. Components and PODS
+10. Components(<blog-post ..>) and PODS
+
+## API
+* List Blogs
+* Create Blog
+* Create Comment
+
+## DOMAIN
+* BLOG/POST
+* COMMENT
