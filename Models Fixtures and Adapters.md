@@ -10,7 +10,7 @@ By downloading the code from our Github repository you will get all the exercise
 
 You can get the code either by running _git clone ..._ OR by downloading the ZIP.
 
-Github URL is: `https://github.com/callistaenterprise/cadec-2015-ember`
+Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-2015-ember)
 
 ### 2. Install Node and Bower dependencies
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
