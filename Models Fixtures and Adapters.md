@@ -1,9 +1,16 @@
-In this exercise you will become a friend with the big "M" in the MVC pattern. 
+The application that we will be building during this and next coming exercises is a "BlogPost". 
+Let's get started!
 
+## The Goal
+In this exercise you will become a friend with the big "M" in the MVC pattern, in other words you will exercise _Ember data_ Models with "fixtures". 
+After completing this exercise you will have a basic understanding of EmberData and it's Models.
 
+### 1. Get the **code** from Github
+By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise1**
 
-### 1. Checkout **Exercise1** from Github
+You can get the code either by running _git clone ..._ OR by downloading the ZIP.
 
+Github URL is: `https://github.com/callistaenterprise/cadec-2015-ember`
 
 ### 2. Install Node and Bower dependencies
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
