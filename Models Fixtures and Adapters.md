@@ -28,6 +28,7 @@ With this command we are simply telling ember-cli that we want to use the predef
 
 ember-cli will automatically create 2 files, post.js and post-test.js, with the skeleton code.
 **_models/post.js_** should contain following code:
+
       import DS from 'ember-data';
 
       export default DS.Model.extend({
