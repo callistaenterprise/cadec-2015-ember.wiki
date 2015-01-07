@@ -1,2 +1,9 @@
-Explain the big "M" in MVC pattern and exercise it
-Talk about DataStore === DS and the adapters and fixtures
+In this exercise you will become a friend with the big "M" in the MVC pattern. 
+
+???Adapters???
+
+### Create Model with **ember-cli**
+To create a model with ember-cli is as simple as issuing following command 
+     $ ember g model post
+With this command we are simply telling ember-cli that we want to use the predefined generator for model and and that we want to name the new model "post".
+ember-cli will automatically create 2 files, post.js and post-unit.js, with the skeletton code.
