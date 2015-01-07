@@ -26,7 +26,13 @@ To create a model with ember-cli is as simple as issuing following command
 
 With this command we are simply telling ember-cli that we want to use the predefined generator for model and and that we want to name the new model "post".
 
-ember-cli will automatically create 2 files, post.js and post-test.js, with the skeletton code.
+ember-cli will automatically create 2 files, post.js and post-test.js, with the skeleton code.
+**_models/post.js_** should contain following code:
+      import DS from 'ember-data';
+
+      export default DS.Model.extend({
+  
+      });
 
 
 ### 3. Implement **_post_** model with Fixtures
