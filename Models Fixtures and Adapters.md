@@ -67,20 +67,21 @@ Let's create a fixture adapter for the _post_ model using ember-cli, you simply 
       $ ember g adapter post
 
 You will find the newly created adapter under _app/adapters/_
-Edit _app/adapters/post.js_ by changing the type of it:
+
+Edit _app/adapters/post.js_ by changing the type of it to "FixtureAdapter":
 
      import DS from 'ember-data';
 
      export default DS.FixtureAdapter.extend({
      });
 
-### 4. Inspect in Chrome with Ember Inspector
+### 5. Inspect in Chrome with Ember Inspector
 
-#### 4.1 Ensure that DataStore contains _post_ model/entity
+#### 5.1 Ensure that DataStore contains _post_ model/entity
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
 
-#### 4.2 Pull data into DS
+#### 5.2 Pull data into DS
 The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Let's find and pull in the fixture data that we have bound to our _post_ model.
 Type following into your Chrome-DeveloperTools-Console:
 
