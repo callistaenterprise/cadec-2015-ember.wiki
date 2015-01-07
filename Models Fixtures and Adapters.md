@@ -72,6 +72,10 @@ Edit _app/models/post.js_ by adding _title_ and _body_ properties + fixture data
 
 
 ### 4. Inspect in Chrome with Ember Inspector
+To be able to inspect our BlogPost app, we need to start it. Issue following command in your command prompt:
+
+      $ ember server
+
 Navigate to _http://localhost:4200_ an open DeveloperTools-Ember Inspector.
 Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 
