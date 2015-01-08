@@ -74,10 +74,18 @@
       
          ember g model comment
 
-10. Add properties to comment model:
+10. Add properties and fixtures to _Comment_ model, please follow same pattern as we did with app/models/post.js:
 
+         // properties of Comment model
          post: DS.belongsTo('post'),
          body: DS.attr('string')
+
+       //fixtures to be used with the comment model
+         FIXTURES: [
+           {'id':'1', 'title':'Stephens Blog', 'body':'Ember Rocks!'},
+           {'id':'2', 'title':'Jonases Blog', 'body':'A host, of golden daffodils'},
+           {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud'}
+         ]
 
 11. Generate a new route and template for the comments: '
 
