@@ -13,7 +13,7 @@
            this.route('posts.post', { path: '/posts/:post_id'});
         });
 
-7. Add a "New Post"-button to posts.hbs template (should be placed under the table):
+7. Add a "New Post"-button to posts.hbs template (should be placed under the list of post.titles):
 
             <div>{{#link-to 'BlogPosts.new' class='btn btn-primary btn-lg active' role='button'}}New Post{{/link-to}}</div>
 
