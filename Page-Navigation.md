@@ -87,6 +87,12 @@
              {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud'}
            ]
 
+11. Generate a new adapter for comment model:
+
+        ember g adapter comment
+
+12. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
+
 11. Generate a new route and template for the comments: '
 
          ember g route posts/post/comment
