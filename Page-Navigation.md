@@ -97,20 +97,19 @@
 
 13. Edit app/templates/posts/post.js so that it can display comments
 
+          <hr>
 
-      <hr>
+          <div class="page-header">
+              <h1>Comments</h1>
+          </div>
 
-      <div class="page-header">
-          <h1>Comments</h1>
-      </div>
+          <ul class='comments'>
+             {{#each comment in comments}}
+                <li class="alert alert-info">{{comment.body}}</li>
+             {{/each}}
+          </ul>
 
-      <ul class='comments'>
-        {{#each comment in comments}}
-           <li class="alert alert-info">{{comment.body}}</li>
-        {{/each}}
-      </ul>
-
-      <hr>
+           <hr>
 
 
 11. Generate a new route and template for the comments: '
