@@ -47,4 +47,21 @@
 
        
 
-7. 
+7. Edit route app/routes/posts/new.js by adding action methods that will be called from the newly created modal dialog. We need to add actions for _save_ and _cancel_ buttons:
+
+          actions: {
+            save: function() {
+              var route = this;
+              this.get('currentModel').save().then(function(post) {
+                 route.transitionTo('posts.index');
+              }, function(post) {
+                 console.log('Error saving post: ' + post.get('title'));
+                 route.transitionTo('posts');
+              });
+            },
+            cancel: function() {
+               this.get('currentModel').deleteRecord();
+               this.transitionTo('posts');
+            }
+         }
+
