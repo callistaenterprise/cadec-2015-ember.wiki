@@ -112,8 +112,8 @@
            <hr>
 
 
-11. Generate a new route and template for the comments: '
+11. Generate a new route and template for the comments: 
 
-         ember g route posts/post/comment
+         ember g route posts/post/comments
 
 11. Edit the app/templates/posts.hbs  template to list comments
