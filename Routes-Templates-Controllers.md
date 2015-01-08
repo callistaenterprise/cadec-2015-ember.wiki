@@ -37,7 +37,7 @@ Step-by-step notes:
         model: function() {
           return this.store.find('post');
         }
-8. test and make sure that all post.titles are listed
+8. test and make sure that all post.titles are listed on the url http://localhost:4200/posts
 9. ember g route posts/post (add post route to show post body and later comments)
 10. edit templates/posts/post.hbs
 
@@ -51,3 +51,11 @@ Step-by-step notes:
         }
 
 
+12. edit templates/posts.hbs so that every title becomes a link to the post-detail view
+
+             <h4>
+               {{#link-to 'posts.post' post}}
+               {{post.title}} {{/link-to}} <p></p>
+            </h4>
+
+13.
