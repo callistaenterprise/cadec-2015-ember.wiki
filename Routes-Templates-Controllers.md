@@ -14,11 +14,11 @@ Step-by-step notes:
 4. ember g route posts
 5. edit application.hbs
 
-     <h1>Ember.js tutorial blog</h1>
-     <p>The official Cadec 2015 blog</p>
-     <hr>
+       <h1>Ember.js tutorial blog</h1>
+       <p>The official Cadec 2015 blog</p>
+       <hr>
 
-    {{outlet}}
+       {{outlet}}
 
 6. edit posts.hbs
 
