@@ -70,9 +70,11 @@
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
 
+
 9. Generate a new model for the comments : 
       
          ember g model comment
+
 
 10. Add properties and fixtures to _Comment_ model, please follow same pattern as we did with app/models/post.js:
 
@@ -92,6 +94,24 @@
         ember g adapter comment
 
 12. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
+
+13. Edit app/templates/posts/post.js so that it can display comments
+
+
+      <hr>
+
+      <div class="page-header">
+          <h1>Comments</h1>
+      </div>
+
+      <ul class='comments'>
+        {{#each comment in comments}}
+           <li class="alert alert-info">{{comment.body}}</li>
+        {{/each}}
+      </ul>
+
+      <hr>
+
 
 11. Generate a new route and template for the comments: '
 
