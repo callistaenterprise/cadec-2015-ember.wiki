@@ -67,3 +67,5 @@
 
 
 8. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
+
+![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
