@@ -65,3 +65,5 @@
             }
          }
 
+
+8. Test your changes in the browser and verify that you are able to create a new blogpost.
