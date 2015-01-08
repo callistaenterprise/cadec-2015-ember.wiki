@@ -95,7 +95,7 @@
 
 12. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
 
-13. Edit app/templates/posts/post.js so that it can display comments
+13. Edit app/templates/posts/post.js so template to list comments
 
           <hr>
 
@@ -116,4 +116,6 @@
 
          ember g route posts/post/comments
 
-11. Edit the app/templates/posts.hbs  template to list comments
+12. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
+
+13. TEST and verify that you can see comments for every blogpost
