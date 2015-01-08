@@ -74,7 +74,12 @@
       
          ember g model comment
 
-10. Generate a new route and template for the comments: '
+10. Add properties to comment model:
+
+         post: DS.belongsTo('post'),
+         body: DS.attr('string')
+
+11. Generate a new route and template for the comments: '
 
          ember g route posts/post/comment
 
