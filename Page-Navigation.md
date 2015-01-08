@@ -2,9 +2,16 @@
 2. run npm install and bower install
 3. make sure to run exercise3/ember server
 4. Run ember g route posts/new to create a new route for blogposts
-5. Ensure that the application router(app/router.js) contains a mapping for our newly created route
+5. Edit the application router(app/router.js) so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
 
-          this.route('posts/new');
+
+        Router.map(function() {
+           this.resource('posts', { path: '/posts' }, function() {
+             this.route('new');
+           });
+
+           this.route('posts.post', { path: '/posts/:post_id'});
+        });
 
 7. Add a "New Post"-button to posts.hbs template (should be placed under the table):
 
