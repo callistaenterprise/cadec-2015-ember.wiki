@@ -66,4 +66,4 @@
          }
 
 
-8. Test your changes in the browser and verify that you are able to create a new blogpost.
+8. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
