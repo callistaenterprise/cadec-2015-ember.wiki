@@ -17,7 +17,7 @@
          }
 
 
-5. Edit the application router(app/router.js) so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
+6. Edit the application router(app/router.js) so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
 
 
         Router.map(function() {
@@ -31,6 +31,8 @@
 7. Add a "New Post"-button to posts.hbs template (should be placed under the list of post.titles):
 
             <div>{{#link-to 'BlogPosts.new' class='btn btn-primary btn-lg active' role='button'}}New Post{{/link-to}}</div>
+
+8. Test and verify that the "New Post" button is visible and that make sure that you don't get any errors in the app log
 
 6. edit the new template app/routes/posts/new.hbs so that it will represent as a modal dialog for new blog post
 
