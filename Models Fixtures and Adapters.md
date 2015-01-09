@@ -22,7 +22,7 @@ Assuming that npm proxy settings are properly configured, you should be able to 
 As a result you will now see 2 new folders under your Exercise1: node_modules and bower_components
 
 
-### 2. Create Model with **ember-cli**
+### 2. Create _post_ Model with **ember-cli**
 EmberData is a library that manages finding models, making changes, and saving them back to the server.
 
 A model is a class that defines the properties and behavior of the data presented to the user. Anything that the user expects to see if they leave your app and come back later (or if they refresh the page) should be represented by a model.
@@ -48,7 +48,7 @@ ember-cli will automatically create 2 files for us, _app/models/post.js_ and _te
       });
 
 
-### 3. Add properties to **_post.js_** model with "Fixtures"
+### 3. Add properties to _post_ model with "Fixtures"
 Edit _app/models/post.js_ by adding _title_ and _body_ properties + fixture data
 
      import DS from 'ember-data';
@@ -82,7 +82,36 @@ Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
 
-### 5. Create "Fixture" adapter
+### 5. Create _comment_ model with ember-cli
+This step is very similar to step 2 where we created _post_ model. In this step you will create a new _comment_ model using ember-cli. Use guidelines in step 2 for your help.
+
+### 6. Add properties to _comment_ model with "Fixtures"
+Edit _app/models/comment.js_ by adding _post_ and _body_ properties + fixture data
+
+        import DS from 'ember-data';
+
+
+        var Comment = DS.Model.extend({
+          post: DS.belongsTo('post'),
+          body: DS.attr('string')
+         });
+
+        Comment.reopenClass({
+           FIXTURES: [
+             {'id':'1', 'body':'A framework for creating ambitous web applications', 'post':'1'},
+             {'id':'2', 'body':'It really is!', 'post':'1'},
+             {'id':'3', 'body':'Beside the lake, beneath the trees', 'post':'2'},
+             {'id':'4', 'body':'Fluttering and dancing in the breeze', 'post':'2'},
+             {'id':'5', 'body':'That floats on high o er vales and hills', 'post':'3'},
+             {'id':'6', 'body':'Continuous as the stars that shine', 'post':'3'}
+           ]
+
+         });
+
+         export default Comment;
+
+
+### 7. Create _application_ "Fixture" adapter
 
 Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdapter provides an in memory browser store and is mostly useful for testing and development. 
 
@@ -101,7 +130,7 @@ Edit _app/adapters/application.js_ by changing the type of it to "FixtureAdapter
 
 
 
-#### 6. Inspect in Chrome with Ember Inspector
+#### 8. Inspect in Chrome with Ember Inspector
 The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Having in mind that we added a _FixtureAdapter_ for the application in the prev. step, we should now be able to retrieve the fixture data that we have bound to our _post_  and _comment_ models.
 You can do it by typing following into your DeveloperTools-Console:
 
