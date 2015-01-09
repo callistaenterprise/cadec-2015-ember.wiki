@@ -157,4 +157,6 @@ This command will generate a controller that will end up under app/controllers/p
 
 18. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
 
-19. TEST and verify that you can see comments for every blogpost
+19. TEST and verify that you can see comments for a post like on the screen shot below
+
+![](https://cloud.githubusercontent.com/assets/2729161/5678663/01a44dbc-97f5-11e4-9fb0-503269944cd4.png)
