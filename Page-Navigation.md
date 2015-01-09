@@ -34,7 +34,9 @@
 
 8. Test and verify that the "New Post" button is visible and that make sure that you don't get any errors in the app log
 
-6. edit the new template app/routes/posts/new.hbs so that it will represent as a modal dialog for new blog post
+![](https://cloud.githubusercontent.com/assets/2729161/5678288/0df3ffc6-97f1-11e4-8e73-663d92b58d27.png)
+
+9. edit the new template app/routes/posts/new.hbs so that it will represent as a modal dialog for new blog post
 
 
 
@@ -64,7 +66,7 @@
 
        
 
-7. Edit route app/routes/posts/new.js by adding action methods that will be called from the newly created modal dialog. We need to add actions for _save_ and _cancel_ buttons:
+10. Edit route app/routes/posts/new.js by adding action methods that will be called from the newly created modal dialog. We need to add actions for _save_ and _cancel_ buttons:
 
           actions: {
             save: function() {
@@ -83,17 +85,17 @@
          }
 
 
-8. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
+11. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
 
 
-9. Generate a new model for the comments : 
+12. Generate a new model for the comments : 
       
          ember g model comment
 
 
-10. Add properties and fixtures to _Comment_ model, please follow same pattern as we did with app/models/post.js:
+13. Add properties and fixtures to _Comment_ model, please follow same pattern as we did with app/models/post.js:
 
            // properties of Comment model
            post: DS.belongsTo('post'),
@@ -106,13 +108,13 @@
              {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud'}
            ]
 
-11. Generate a new adapter for comment model:
+14. Generate a new adapter for comment model:
 
         ember g adapter comment
 
-12. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
+15. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
 
-13. Edit app/templates/posts/post.js so template to list comments
+16. Edit app/templates/posts/post.js so template to list comments
 
           <hr>
 
@@ -129,10 +131,10 @@
            <hr>
 
 
-11. Generate a new route and template for the comments: 
+17. Generate a new route and template for the comments: 
 
          ember g route posts/post/comments
 
-12. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
+18. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
 
-13. TEST and verify that you can see comments for every blogpost
+19. TEST and verify that you can see comments for every blogpost
