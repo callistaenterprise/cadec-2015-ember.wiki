@@ -117,7 +117,7 @@ Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdap
 
 Let's create a fixture adapter for the entire application(we could do it for specific models as well) using ember-cli, you simply need to issue following command:
 
-      $ ember g adapter
+      $ ember g adapter application
 
 You will find the newly created adapter under _app/adapters/_
 
