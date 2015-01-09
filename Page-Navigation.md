@@ -1,4 +1,5 @@
 **Must add event propagation: View-to-Controller-to-Route**
+`http://emberjs.com/guides/views/handling-events/`
 
 
 1. get code if not done in prev. step
