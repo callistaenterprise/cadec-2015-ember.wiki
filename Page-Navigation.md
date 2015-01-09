@@ -141,6 +141,20 @@ This command will generate a controller that will end up under app/controllers/p
 
          ember g route posts/post/comments
 
+18. Edit application router mappings to group and include _comments_ route under _posts.post_. Your router map should contain following  mappings:
+
+        Router.map(function() {
+
+           this.resource('posts', { path: '/posts' }, function() {
+              this.route('new');
+           });
+
+           this.resource('posts.post', { path: '/posts/:post_id'}, function(){
+             this.route('comments', { path: 'comments/:comment_id' });
+           });
+        });
+
+
 18. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
 
 19. TEST and verify that you can see comments for every blogpost
