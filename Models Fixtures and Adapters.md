@@ -85,13 +85,13 @@ Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 
 Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdapter provides an in memory browser store and is mostly useful for testing and development. 
 
-Let's create a fixture adapter for the _post_ model using ember-cli, you simply need to issue following command:
+Let's create a fixture adapter for the entire application(we could do it for specific models as well) using ember-cli, you simply need to issue following command:
 
-      $ ember g adapter post
+      $ ember g adapter
 
 You will find the newly created adapter under _app/adapters/_
 
-Edit _app/adapters/post.js_ by changing the type of it to "FixtureAdapter":
+Edit _app/adapters/application.js_ by changing the type of it to "FixtureAdapter":
 
      import DS from 'ember-data';
 
@@ -101,11 +101,12 @@ Edit _app/adapters/post.js_ by changing the type of it to "FixtureAdapter":
 
 
 #### 6. Inspect in Chrome with Ember Inspector
-The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Having in mind that we added a _FixtureAdapter_ for the _post_ model in the prev. step, we should now be able to retrieve the fixture data that we have bound to our _post_ model.
+The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Having in mind that we added a _FixtureAdapter_ for the application in the prev. step, we should now be able to retrieve the fixture data that we have bound to our _post_  and _comment_ models.
 You can do it by typing following into your DeveloperTools-Console:
 
      store = Exercise1.__container__.lookup('store:main');
      allPosts = store.find('post');
+     allComments = store.find('comment');
 
 As the result you should be able to se the fixture data as on the picture below
 ![](https://cloud.githubusercontent.com/assets/2729161/5647590/acac9300-9687-11e4-81c6-cb666af4c032.png)
