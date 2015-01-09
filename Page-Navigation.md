@@ -66,26 +66,32 @@
 
        
 
-10. Edit route app/routes/posts/new.js by adding action methods that will be called from the newly created modal dialog. We need to add actions for _save_ and _cancel_ buttons:
+10. Create a controller for the new  posts route:
+
+         ember g controller posts/new
+
+This command will generate a controller that will end up under app/controllers/posts
+
+11. Edit the new.js controller by adding action methods that will be called from the modal dialog. We need to add actions for _save_ and _cancel_ buttons:
 
           actions: {
             save: function() {
-              var route = this;
-              this.get('currentModel').save().then(function(post) {
-                 route.transitionTo('posts.index');
+              var self = this;
+              this.get('model').save().then(function(post) {
+                 self.transitionToRoute('posts.index');
               }, function(post) {
                  console.log('Error saving post: ' + post.get('title'));
-                 route.transitionTo('posts');
+                 self.transitionToRoute('posts');
               });
             },
             cancel: function() {
-               this.get('currentModel').deleteRecord();
-               this.transitionTo('posts');
+               this.get('model').deleteRecord();
+               this.transitionToRoute('posts');
             }
          }
 
 
-11. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
+12. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
 
