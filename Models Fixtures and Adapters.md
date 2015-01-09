@@ -109,6 +109,7 @@ You can do it by typing following into your DeveloperTools-Console:
      allComments = store.find('comment');
 
 As the result you should be able to se the fixture data as on the picture below
-![](https://cloud.githubusercontent.com/assets/2729161/5647590/acac9300-9687-11e4-81c6-cb666af4c032.png)
+
+![](https://cloud.githubusercontent.com/assets/2729161/5678907/c45fd0ae-97f7-11e4-929a-5d5fd1ec3dc2.png)
 
 **Congratulations, now you have deserved a coffee break!!**
