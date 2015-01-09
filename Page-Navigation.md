@@ -1,3 +1,6 @@
+**Must add event propagation: View-to-Controller-to-Route**
+
+
 1. get code if not done in prev. step
 2. run npm install and bower install
 3. make sure to run exercise3/ember server
