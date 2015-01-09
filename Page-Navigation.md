@@ -5,7 +5,18 @@
 1. get code if not done in prev. step
 2. run npm install and bower install
 3. make sure to run exercise3/ember server
-4. Run ember g route posts/new to create a new route for blogposts
+4. Create _new_ route for blogposts
+
+        ember g route posts/new
+
+
+5. Edit newly created app/routes/posts/new.js and specify _post_ model that will return a new record
+
+         model: function() {
+            return this.store.createRecord('post');
+         }
+
+
 5. Edit the application router(app/router.js) so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
 
 
