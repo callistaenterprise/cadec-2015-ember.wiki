@@ -96,30 +96,6 @@ This command will generate a controller that will end up under app/controllers/p
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
 
 
-12. Generate a new model for the comments : 
-      
-         ember g model comment
-
-
-13. Add properties and fixtures to _Comment_ model, please follow same pattern as we did with app/models/post.js:
-
-           // properties of Comment model
-           post: DS.belongsTo('post'),
-           body: DS.attr('string')
-
-         //fixtures to be used with the comment model
-           FIXTURES: [
-             {'id':'1', 'title':'Stephens Blog', 'body':'Ember Rocks!'},
-             {'id':'2', 'title':'Jonases Blog', 'body':'A host, of golden daffodils'},
-             {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud'}
-           ]
-
-14. Generate a new adapter for comment model:
-
-        ember g adapter comment
-
-15. Change type of _comment_ adapter to "FixtureAdapter" (use app/adapters/post.js as help).
-
 16. Edit app/templates/posts/post.js so template to list comments
 
           <hr>
@@ -154,8 +130,6 @@ This command will generate a controller that will end up under app/controllers/p
            });
         });
 
-
-18. Edit app/models/post.js so that it includes comments relation (check if ok Fixture)
 
 19. TEST and verify that you can see comments for a post like on the screen shot below
 
