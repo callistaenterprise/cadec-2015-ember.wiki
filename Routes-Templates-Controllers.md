@@ -1,12 +1,4 @@
-exercise route generator and show the connection between route-controllers
-
-Router and routes 
-
-Routes vs resources
-
-custom URLs and routes
-
-Step-by-step notes:
+## Exercise 2
 
 1. get code if not done in prev. step
 2. run npm install and bower install
