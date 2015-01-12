@@ -61,7 +61,7 @@ Now we can test and verify that the "New Post" button is visible and that we don
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5678288/0df3ffc6-97f1-11e4-8e73-663d92b58d27.png)
 
-To finalize this step we need to add code the new template _app/routes/posts/new.hbs_ so that it will apear as a modal dialog for new blog post:
+To finalize this step we need to add code the new template _app/templates/posts/new.hbs_ so that it will apear as a modal dialog for new blog post:
 ```
 <div class="modal-dialog" id="new-post">
     <div class="modal-content">
