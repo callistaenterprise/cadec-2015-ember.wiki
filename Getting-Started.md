@@ -56,7 +56,7 @@ To create a structure for the application we'll be building throughout this tuto
       $ ember new cadec-blog
 This will create a folder called cadec-blog with everything needed to start coding. Change directory into cadec-blog and run:
 
-       ember server
+       cadec-blog/ember server
 Now you should be able to visit http://localhost:4200 and see a very basic page — you're ready to follow along with this tutorial.
 
 **Welcome!**
