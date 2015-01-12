@@ -1,5 +1,30 @@
-**Must add event propagation: View-to-Controller-to-Route**
-`http://emberjs.com/guides/views/handling-events/`
+## Exercise 3 - The Goal
+In this exercise you will become more familiar with routing and templating in Ember.js.
+_TODO_
+
+### 1. Get the **code** from Github
+By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
+
+You can get the code either by running _git clone ..._ OR by downloading the ZIP.
+
+Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-2015-ember)
+
+### 2. Install Node and Bower dependencies
+Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
+Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
+
+     $ npm install
+     $ bower install
+
+As a result you will now see 2 new folders under your Exercise2: node_modules and bower_components
+Now you are ready to start the ember application:
+
+          ember server
+
+### 3. Generate route for URL _/posts/new_
+To be able to add a new blogpost we need a new URL  _/posts/new_ so let's generate a route to map the URL with. Issue following command:
+
+       ember g route posts/new
 
 
 1. get code if not done in prev. step
