@@ -110,3 +110,47 @@ Before we can test the new route we need to edit the application router (app/rou
 ```
 
 Finally, we are ready to test the change in the browser!
+
+### 3. Generate route for URL _/posts/post/comments_
+The third URL that we need is the one for listing the comments of a blogpost. 1Generate a new route and template for the comments URL: 
+
+         ember g route posts/post/comments
+
+Next we need to edit application router mappings to group and include _comments_ route under _posts.post_. Your router map should contain following  mappings:
+```
+Router.map( function() {
+  this.resource("posts", function() {
+    this.resource("posts.post", {
+      path: ":post_id"
+    }, function() {
+      this.resource("posts.post.comments", {
+        path: "comments"
+      }, function() {});
+    });
+  });
+});
+```
+
+Now we need to edit the precreated template _app/templates/posts/post/comments.js_ to list all comments of the current post:
+```
+<div class="page-header">
+  <h1>Comments</h1>
+</div>
+
+<ul class='comments'>
+  {{#each comment in comments}}
+    <li class="alert alert-info">{{comment.body}}</li>
+  {{/each}}
+</ul>
+
+<hr>
+{{outlet}}
+```
+Before we can test we need to change the link of the posts.title so that it will display the comments of the current post. Edit _app/templates/posts.hbs_:
+```
+          {{#link-to 'posts.post.comments' post}}
+            {{post.title}} {{/link-to}}
+```
+Test and verify that you can see comments for a post like on the screen shot below
+
+![](https://cloud.githubusercontent.com/assets/2729161/5678663/01a44dbc-97f5-11e4-9fb0-503269944cd4.png)
