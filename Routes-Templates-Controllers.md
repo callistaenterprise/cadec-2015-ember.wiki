@@ -17,13 +17,12 @@ Assuming that npm proxy settings are properly configured, you should be able to 
      $ bower install
 
 As a result you will now see 2 new folders under your Exercise2: node_modules and bower_components
-## Exercise 2
-
-1. Start the server from your command prompt:
+Now you are ready to start the ember application:
 
           ember server
 
-4. Generate a _route_ for URL _/posts_:
+### 3. Generate route for URL _/posts_
+Our main URL will be _/posts_ so let's generate a route to map the URL with. Issue following command:
  
          ember g route posts
 
