@@ -1,6 +1,6 @@
-## The Goal
-In this exercise you will become a friend with the big "M" in the MVC pattern, in other words you will exercise _Ember data_ Models with "fixtures". You will create the domain model for our new BlogPost app.
-After completing this exercise you will have a basic understanding of EmberData and it's Models.
+## Exercise 2 - The Goal
+In this exercise you will become familiar with routing and templating in Ember.js.
+After completing this exercise you will have an understanding how to create a route for a given URL and how to match it with a resource and finally present in the view.
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise2**
