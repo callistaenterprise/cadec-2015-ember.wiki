@@ -92,14 +92,21 @@ So let's just adjust the contents of the precreated _app/templates/posts/post.hb
 ```
 
 Now we need to edit _app/templates/posts.hbs_ so that every post.title becomes a link to the post-detail URL:
-
-             <h4>
-               {{#link-to 'posts.post' post}}
-               {{post.title}} {{/link-to}} <p></p>
-            </h4>
+```
+        <h4>
+          {{#link-to 'posts.post' post}}
+            {{post.title}} {{/link-to}}
+          <p></p>
+        </h4>
+```
 
 Before we can test the new route we need to edit the application router (app/router.js) so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_:
-
-        this.route('posts.post', { path: '/posts/:post_id'});
+```
+  this.resource("posts", function() {
+    this.resource("posts.post", {
+      path: ":post_id"
+    });
+  });
+```
 
 Finally, we are ready to test the change in the browser!
