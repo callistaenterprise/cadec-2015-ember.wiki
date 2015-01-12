@@ -45,8 +45,7 @@ Every _route_ by convention should be backed by a corresponding template. When e
     {{#each post in model}}
       <div>
         <h4>
-          {{#link-to 'posts.post' post}}
-            {{post.title}} {{/link-to}}
+            {{post.title}}
           <p></p>
         </h4>
         <hr>
