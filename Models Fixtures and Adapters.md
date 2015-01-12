@@ -1,7 +1,7 @@
 The application that we will be building during this and next coming exercises is a "BlogPost". 
 Let's get started!
 
-## The Goal
+## Exercise 1 - The Goal
 In this exercise you will become a friend with the big "M" in the MVC pattern, in other words you will exercise _Ember data_ Models with "fixtures". You will create the domain model for our new BlogPost app.
 After completing this exercise you will have a basic understanding of EmberData and it's Models.
 
