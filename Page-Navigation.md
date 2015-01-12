@@ -91,46 +91,7 @@ This command will generate a controller that will end up under app/controllers/p
          }
 
 
-12. Test your changes in the browser and verify that you are able to create a new blogpost. And you are not redirected to another route.
+12. Test your changes in the browser and verify that you are able to create a new blogpost. 
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
 
-
-16. Edit app/templates/posts/post.js so template to list comments
-
-          <hr>
-
-          <div class="page-header">
-              <h1>Comments</h1>
-          </div>
-
-          <ul class='comments'>
-             {{#each comment in comments}}
-                <li class="alert alert-info">{{comment.body}}</li>
-             {{/each}}
-          </ul>
-
-           <hr>
-
-
-17. Generate a new route and template for the comments: 
-
-         ember g route posts/post/comments
-
-18. Edit application router mappings to group and include _comments_ route under _posts.post_. Your router map should contain following  mappings:
-
-        Router.map(function() {
-
-           this.resource('posts', { path: '/posts' }, function() {
-              this.route('new');
-           });
-
-           this.resource('posts.post', { path: '/posts/:post_id'}, function(){
-             this.route('comments', { path: 'comments/:comment_id' });
-           });
-        });
-
-
-19. TEST and verify that you can see comments for a post like on the screen shot below
-
-![](https://cloud.githubusercontent.com/assets/2729161/5678663/01a44dbc-97f5-11e4-9fb0-503269944cd4.png)
