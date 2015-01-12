@@ -26,32 +26,30 @@ To be able to add a new blogpost we need a new URL  _/posts/new_ so let's genera
 
        ember g route posts/new
 
-
-1. get code if not done in prev. step
-2. run npm install and bower install
-3. make sure to run exercise3/ember server
-4. Create _new_ route for blogposts
-
-        ember g route posts/new
-
-
-5. Edit newly created app/routes/posts/new.js and specify _post_ model that will return a new record
+Next we need to edit the newly created app/routes/posts/new.js and specify _post_ model that will return a new record from the store:
 
          model: function() {
             return this.store.createRecord('post');
          }
 
 
-6. Edit the application router(app/router.js) so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
-
-
-        Router.map(function() {
-           this.resource('posts', { path: '/posts' }, function() {
-             this.route('new');
-           });
-
-           this.route('posts.post', { path: '/posts/:post_id'});
-        });
+Now edit the application router _app/router.js_ so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
+```
+Router.map( function() {
+  this.resource("posts", function() {
+    this.resource("posts.post", {
+      path: ":post_id"
+    }, function() {
+      this.resource("posts.post.comments", {
+        path: "comments"
+      }, function(){
+        this.route('comment', { path: ':comment_id' });
+      });
+    });
+    this.route("new");
+  });
+});
+```
 
 7. Add a "New Post"-button to posts.hbs template (should be placed under the list of post.titles):
 
@@ -119,4 +117,3 @@ This command will generate a controller that will end up under app/controllers/p
 12. Test your changes in the browser and verify that you are able to create a new blogpost. 
 
 ![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
-
