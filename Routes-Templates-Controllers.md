@@ -1,10 +1,39 @@
+## The Goal
+In this exercise you will become a friend with the big "M" in the MVC pattern, in other words you will exercise _Ember data_ Models with "fixtures". You will create the domain model for our new BlogPost app.
+After completing this exercise you will have a basic understanding of EmberData and it's Models.
+
+### 1. Get the **code** from Github
+By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise2**
+
+You can get the code either by running _git clone ..._ OR by downloading the ZIP.
+
+Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-2015-ember)
+
+### 2. Install Node and Bower dependencies
+Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
+Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
+
+     $ npm install
+     $ bower install
+
+As a result you will now see 2 new folders under your Exercise2: node_modules and bower_components
 ## Exercise 2
 
-1. get code if not done in prev. step
-2. run npm install and bower install
-3. make sure to run exercise2/ember server
-4. ember g route posts, Explain what is happening inside app/router.js when a new route is added/created
-5. edit posts.hbs
+1. Start the server from your command prompt:
+
+          ember server
+
+4. Generate a _route_ for URL _/posts_:
+ 
+         ember g route posts
+
+5. edit mappings in _app/routes/posts.js_
+
+        model: function() {
+          return this.store.find('post');
+        }
+
+6. edit _app/templates/posts.hbs_
 
         <div>
           <h1>Posts</h1>
@@ -21,14 +50,20 @@
 
         {{outlet}}
 
-6. edit route/posts.js
-
-        model: function() {
-          return this.store.find('post');
-        }
 7. test and make sure that all post.titles are listed on the url http://localhost:4200/posts
-8. ember g route posts/post (add post route to show post body and later comments)
-9. edit templates/posts/post.hbs so that it displays title and body
+
+8. Generate a _route_ for URL _/posts_:
+
+         ember g route posts/post
+
+9. edit _app/routes/posts/post.js_ to query the DataStore for post by id:
+
+        model: function(params) {
+          return this.store.find('post', params.post_id);
+        }
+
+
+9. edit _app/templates/posts/post.hbs_ so that it displays title and body of the blogpost
 
         <div>
            <h1>{{title}}</h1>
@@ -40,14 +75,8 @@
 
         {{outlet}}
 
-10. edit routes/posts/post.js
 
-        model: function(params) {
-          return this.store.find('post', params.post_id);
-        }
-
-
-11. edit templates/posts.hbs so that every title becomes a link to the post-detail view
+11. edit _app/templates/posts.hbs_ so that every title becomes a link to the post-detail view
 
              <h4>
                {{#link-to 'posts.post' post}}
