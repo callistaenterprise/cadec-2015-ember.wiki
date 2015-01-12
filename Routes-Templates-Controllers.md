@@ -26,13 +26,13 @@ Our main URL will be _/posts_ so let's generate a route to map the URL with. Iss
  
          ember g route posts
 
-5. edit mappings in _app/routes/posts.js_
+Now we need to bind the _posts_ route with the _post_ model. Change _app/routes/posts.js_ by adding following:
 
         model: function() {
           return this.store.find('post');
         }
 
-6. edit _app/templates/posts.hbs_
+Every _route_ by convention should be backed by a corresponding template. When ember-cli generated _posts_ route it automatically generated a template for that as well. So let's just adjust the contents of the precreated _app/templates/posts.hbs_ so that it lists all posts:
 
         <div>
           <h1>Posts</h1>
@@ -49,20 +49,22 @@ Our main URL will be _/posts_ so let's generate a route to map the URL with. Iss
 
         {{outlet}}
 
-7. test and make sure that all post.titles are listed on the url http://localhost:4200/posts
+Finally let's our changes in the browser and make sure that all post.titles are listed on the url _http://localhost:4200/posts_.
 
-8. Generate a _route_ for URL _/posts_:
+
+### 3. Generate route for URL _/posts/post_
+Another URL that we need is ging to be _/posts/:id_ so let's generate a route to map the URL with. Issue following command:
 
          ember g route posts/post
 
-9. edit _app/routes/posts/post.js_ to query the DataStore for post by id:
+Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change _app/routes/posts/post.js_ by adding following:
 
         model: function(params) {
           return this.store.find('post', params.post_id);
         }
 
 
-9. edit _app/templates/posts/post.hbs_ so that it displays title and body of the blogpost
+So let's just adjust the contents of the precreated _app/templates/posts/post.hbs_ so that it displays details of a post. Edit _app/templates/posts/post.hbs_:
 
         <div>
            <h1>{{title}}</h1>
@@ -75,13 +77,15 @@ Our main URL will be _/posts_ so let's generate a route to map the URL with. Iss
         {{outlet}}
 
 
-11. edit _app/templates/posts.hbs_ so that every title becomes a link to the post-detail view
+Now we need to edit _app/templates/posts.hbs_ so that every post.title becomes a link to the post-detail URL:
 
              <h4>
                {{#link-to 'posts.post' post}}
                {{post.title}} {{/link-to}} <p></p>
             </h4>
 
-12. Edit application router (app/router.js) so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_:
+Before we can test the new route we need to edit the application router (app/router.js) so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_:
 
         this.route('posts.post', { path: '/posts/:post_id'});
+
+Finally, we are ready to test the change in the browser!
