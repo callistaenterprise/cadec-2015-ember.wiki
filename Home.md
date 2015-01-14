@@ -20,7 +20,7 @@ SO    | Exercise | Routes, Templates and Controllers(first visualisation of data
 
 
 ### TODO
-#### 1. Remake presentation
+#### 1 - _Jonas_ Remake presentation
 
    1.1. Change to Callista pp-template
 
@@ -33,17 +33,20 @@ SO    | Exercise | Routes, Templates and Controllers(first visualisation of data
    1.4  Finalize the presentation with explaining the pattern of the tutorial, theory then exercise etc..
 
 #### 2. Add "Edit post" 
-to exercise 3 === Adding code to Exercis4(that is solution of exercise3) + edit wiki of exercise3 to include these steps of adding edit of a blogpost
+     2.1  - _Stephen_: Add code to Exercis4(that is solution of exercise3)
+     2.2. - _Sedina_: Edit wiki of exercise3 to include these steps of adding edit of a blogpost
 
-#### 3. Component  - 
-Add wiki and code for Exercise4(code to be added to exercise 5 and description to wiki exercise 4)
+#### 3. Login-Component
+        3.1 - _Stephen_: code to be added to exercise 5
+        3.2 - _Sedina_: description to wiki for exercise4
 
-#### 4. Session service - 
-Add wiki and code for exercise 5 (code to solution and wiki steps to exercise 5)
+#### 4. Session service
+       4.1 - _Stephen_: code to be added to exercise 5(Same place as Login-Compnent)
+       4.2 - _Sedina_ : description steps to wiki for exercise4(Same place as Login-Compnent)
 
-#### 5. Image for installation
+#### 5. Create image for environment setup installation - _Stephen_
 
-#### 6. Improve code snippets + images attached to the wiki
+#### 6. Improve code snippets + images attached to the wiki-repo - _Sedina_
 
-#### 7. Create presentation slides for WebComponent and Ember component
-#### 8. Create presentation slides for session service???
+#### 7. Create presentation slides for WebComponent and Ember component - _Sedina_
+#### 8. Create presentation slides for Handlebars helper - _Sedina_
