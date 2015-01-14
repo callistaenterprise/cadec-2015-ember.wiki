@@ -361,13 +361,14 @@ export default Ember.ArrayController.extend({
 
 Some explaing is required as to how the properties on the comments.hbs template relate back to the comments.js controller.
 
-Edit posts
-------------------
+#### Edit posts
+
 To edit posts we first need an edit button.
 open:
-exercise3/app/templates/posts/post.hbs
+`exercise3/app/templates/posts/post.hbs`
 
 paste the following :
+```
 {{#if isEditing}}
   {{partial "posts/p-edit"}}
 {{else}}
@@ -377,14 +378,16 @@ paste the following :
 <p>{{body}}</p>
 <hr>
 {{outlet}}
+```
 
 Now add an action to the posts/post controller, so first create the post controller :
 
 open :
-exercise3/app/controllers/posts/post.js
+`exercise3/app/controllers/posts/post.js`
 
 and paste the following :
 
+```
 import Ember from 'ember';
 
 export default Ember.ObjectController.extend({
@@ -404,22 +407,26 @@ export default Ember.ObjectController.extend({
     }
   }
 });
+```
 
 This will cover the actions of the edit button, although if you closely look at the post.hbs template you'll notice :
+```
 {{#if isEditing}}
   {{partial "posts/p-edit"}}
 {{else}}
+```
 
-Partial edit form
------------------
+##### Partial edit form
+
 We'll create a partial template that includes the post form, which we can share between the new post and edit post.
 enter the following :
-ember g template posts/p-edit
+`ember g template posts/p-edit`
 
 open :
-exercise3/app/templates/posts/p-edit.hbs
+`exercise3/app/templates/posts/p-edit.hbs`
 
 and paste the following :
+```
 <form>
   <div class="form-group">
     <label for="title">Title</label> with de
@@ -432,45 +439,47 @@ and paste the following :
 
   <button {{action "done" this}} class="btn btn-default">Done</button><button {{action "cancel" this}} class="btn btn-default">Cancel</button>
 </form>
+```
 
 Add the p-edit.hbs partial to the posts/new.hbs.
 open :
-exercise3/app/templates/posts/new.hbs
+`exercise3/app/templates/posts/new.hbs`
 
 paste the following over the file :
-
+```
 <h2>New Post</h2>
 <hr>
 {{partial "posts/p-edit"}}
 
 {{outlet}}
-
+```
 
 notice that we're replacing the form with the partial
 
 At this point we now have a fully editable blog with comments.
-We have one problem in that when we refresh the page our edits vanish ...
+We have one problem though, in that when we refresh the page our edits vanish ...
 It's time to talk to the backend.  This is done by changing the application adapter to a rest adapter.
 
 open :
-exercise3/app/adapters/application.js
+`exercise3/app/adapters/application.js`
 
 and paste the following over the file :
-
+```
 import DS from 'ember-data';
 
 export default DS.RESTAdapter.extend({
     namespace: 'api'
 });
+```
 
-The data may have vanished.. in which case we need to reset the database.
+Going back to the browser the data may have vanished.. in which case we need to reset the database.
 Navigate to :
-http://localhost:4200/api/data/reset
+`http://localhost:4200/api/data/reset`
 
 This will reset the mongodb default data.
 
 Go back to :
-http://localhost:4200/posts/
+`http://localhost:4200/posts/`
 
 and you should see the default data.
 Try adding a post and then refreshing after clicking the done button.
