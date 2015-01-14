@@ -34,6 +34,11 @@ SO    | Exercise | Routes, Templates and Controllers(first visualisation of data
 
 #### 2. Add "Edit post" 
      2.1  - _Stephen_: Add code to Exercis4(that is solution of exercise3)
+* Done
+* to add to wiki
+  * Partial for editing of post, used in both edit and new
+  * once we can create a new post we should try and refresh ... this will break the newly added post...
+    * so, we should switch over to the rest services which is done by amending RestAdapter to application adapter
      2.2. - _Sedina_: Edit wiki of exercise3 to include these steps of adding edit of a blogpost
 
 #### 3. Login-Component
