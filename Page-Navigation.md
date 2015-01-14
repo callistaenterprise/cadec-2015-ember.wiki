@@ -37,14 +37,15 @@ create the new route
 `ember g route posts/new`
 
 this will create a route, a template and a test :
-
+```
 installing
   create app/routes/posts/new.js
   create app/templates/posts/new.hbs
 installing
   create tests/unit/routes/posts/new-test.js
-  
-open the new route :
+```
+
+* open the new route :
 exercise3/app/routes/posts/new.js
 
 open the main router :
