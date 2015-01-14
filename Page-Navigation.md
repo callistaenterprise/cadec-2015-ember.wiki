@@ -45,14 +45,12 @@ installing
   create tests/unit/routes/posts/new-test.js
 ```
 
-* open the new route :
-exercise3/app/routes/posts/new.js
-
 open the main router :
 exercise3/app/router.js
 
 you should see that a new sub route has been ammended to the routing map :
 
+```
 import Ember from 'ember';
 import config from './config/environment';
 
@@ -72,23 +70,25 @@ Router.map( function() {
 });
 
 export default Router;
+```
 
-
-
-Add a new heading to the new template :
+##### Add a new heading to the new template :
 open :
 exercise3/app/templates/posts/new.hbs
 
 Paste the following :
+```
 <h2>New Post</h2>
 {{outlet}}
-
+```
 ----
+
 Lets create a button that will link us to the new page
 open :
-exercise3/app/templates/posts.hbs
+`exercise3/app/templates/posts.hbs`
 
 paste the following into posts.hbs :
+```
 <div>
   <h1>Posts</h1>
   <hr>
@@ -114,11 +114,12 @@ paste the following into posts.hbs :
   </div>
 
 </div>
+```
 
 If your server is not running then :
 go to the exercise3 folder and type the following :
 
-ember server
+`ember server`
 
 then 
 navigate to the below in your browser :
@@ -130,7 +131,8 @@ When you click the 'New Post' button you should be redirected to the posts/new r
 We have now created a subroute to the posts resource ( route ).  Remember that a resource is a route that can contain nested routes/resources.
 Its time to create a new post form and bind it to a newly created post model.
 ----
-The routes model hook and template
+
+### The routes model hook and template
 ---------------------
 A controller always gets it's model from the router by overriding the routes model function or setting it directly by overriding the routes setUpController function.
 In our case we're going to override the Routes model function and return a newly created post model.
