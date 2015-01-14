@@ -1,6 +1,10 @@
 ## Exercise 3 - The Goal
-In this exercise you will become more familiar with routing and templating in Ember.js.
-_TODO_
+In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
+We will guide you through creating a new blog post and its editing.
+A partial template will be used to demonstrate the sharing of the post form.
+The edit blog will introduce actions, for saving and cancelling edits.
+Once this is in place we'll add the ability to add comments.
+And finally we'll transparantly change ember-data to use the RestAdapter to highlight the ability to seemlessy switch from fixtures to a backend rest api.
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
@@ -22,96 +26,441 @@ Now you are ready to start the ember application:
           ember server
 
 ### 3. Generate route for URL _/posts/new_
-To be able to add a new blogpost we need a new URL  _/posts/new_ so let's generate a route to map the URL with. Issue following command:
 
-       ember g route posts/new
+#### Creating a new post
 
-Next we need to edit the newly created app/routes/posts/new.js and specify _post_ model that will return a new record from the store:
+go into the exercise3 dir :
+`cd exercise3/`
 
-         model: function() {
-            return this.store.createRecord('post');
-         }
+create the new route
 
+`ember g route posts/new`
 
-Now edit the application router _app/router.js_ so that it groups the _new_ route under _/posts_. The mapping should now look as follows:
-```
+this will create a route, a template and a test :
+
+installing
+  create app/routes/posts/new.js
+  create app/templates/posts/new.hbs
+installing
+  create tests/unit/routes/posts/new-test.js
+  
+open the new route :
+exercise3/app/routes/posts/new.js
+
+open the main router :
+exercise3/app/router.js
+
+you should see that a new sub route has been ammended to the routing map :
+
+import Ember from 'ember';
+import config from './config/environment';
+
+var Router = Ember.Router.extend({
+  location: config.locationType
+});
+
 Router.map( function() {
   this.resource("posts", function() {
     this.resource("posts.post", {
       path: ":post_id"
     }, function() {
-      this.resource("posts.post.comments", {
-        path: "comments"
-      }, function(){
-        this.route('comment', { path: ':comment_id' });
-      });
+      this.route("comments");
     });
     this.route("new");
   });
 });
-```
 
-We need also to add a "New Post"-button to _app/templates/posts.hbs_ template (should be placed before iteration):
+export default Router;
 
-```
-<div>{{#link-to 'posts.new' class='btn btn-primary btn-lg active' role='button'}}New Post{{/link-to}}</div>
-```
 
-Now we can test and verify that the "New Post" button is visible and that we don't have any errors in the app log.
 
-![](https://cloud.githubusercontent.com/assets/2729161/5678288/0df3ffc6-97f1-11e4-8e73-663d92b58d27.png)
+Add a new heading to the new template :
+open :
+exercise3/app/templates/posts/new.hbs
 
-To finalize this step we need to add code the new template _app/templates/posts/new.hbs_ so that it will apear as a modal dialog for new blog post:
-```
-<div class="modal-dialog" id="new-post">
-    <div class="modal-content">
-        <div class="modal-header">
-            <button type="button" class="close" aria-hidden="true" {{action 'cancel' content}}>&times;</button>
-            <h4 class="modal-title">New Post</h4>
-        </div>
-        <div class="modal-body">
-            <div class="form-group">
-                <label for='title'>Title</label>
-              {{input elementId='title' valueBinding='content.title' placeholder='Enter Title' class='form-control'}}
-            </div>
+Paste the following :
+<h2>New Post</h2>
+{{outlet}}
 
-            <div class="form-group">
-                <label for='body'>Body</label>
-              {{textarea elementId='body' valueBinding='content.body' placeholder='Enter Body' rows='3' class='form-control'}}
-            </div>
-        </div>
-        <div class="modal-footer">
-            <button type="submit" class="btn btn-default" {{action 'save' content}}>Save</button>
-            <button type="button" class="btn btn-primary" {{action 'cancel' content}}>Cancel</button>
-        </div>
-    </div><!-- /.modal-content -->
-</div><!-- /.modal-dialog -->
-```
-Now to be able to use the buttons in the modal window we need to add handler for those. We will do that by creating action methods in a controller.
-Let's create a controller for the new  posts route:
+----
+Lets create a button that will link us to the new page
+open :
+exercise3/app/templates/posts.hbs
 
-         ember g controller posts/new
+paste the following into posts.hbs :
+<div>
+  <h1>Posts</h1>
+  <hr>
+</div>
+<div class="row">
 
-This command will generate a controller that will end up under _app/controllers/posts_
-Edit the _new.js_ controller by adding action methods that will be handle actions from the modal dialog. We need to add handler for _save_ and _cancel_:
-```
+  <div class="col-md-3">
+    {{link-to 'New Post' 'posts.new' class="btn btn-default btn-lg"}}
+    {{#each post in model}}
+      <div>
+        <h4>
+          {{#link-to 'posts.post.comments' post}}
+            {{post.title}} {{/link-to}}
+          <p></p>
+        </h4>
+        <hr>
+      </div>
+    {{/each}}
+  </div>
+  	
+  <div class="col-sm-8 col-sm-offset-1">
+    {{outlet}}
+  </div>
+
+</div>
+
+If your server is not running then :
+go to the exercise3 folder and type the following :
+
+ember server
+
+then 
+navigate to the below in your browser :
+http://localhost:4200/posts
+
+you should now see the 'New Post' button
+
+When you click the 'New Post' button you should be redirected to the posts/new route.
+We have now created a subroute to the posts resource ( route ).  Remember that a resource is a route that can contain nested routes/resources.
+Its time to create a new post form and bind it to a newly created post model.
+----
+The routes model hook and template
+---------------------
+A controller always gets it's model from the router by overriding the routes model function or setting it directly by overriding the routes setUpController function.
+In our case we're going to override the Routes model function and return a newly created post model.
+
+open the new.js route :
+exercise3/app/routes/posts/new.js
+
+Paste the following into the file :
+import Ember from 'ember';
+
+export default Ember.Route.extend({
+  model: function() {
+    return this.store.createRecord('post');
+  }
+});
+
+Then open :
+exercise3/app/templates/posts/new.hbs
+
+and paste the following :
+<form>
+  <div class="form-group">
+    <label for="title">Title</label>
+    {{input type='text' value=title class="form-control" id="title" placeholder='Enter Title'}}
+  </div>
+  <div class="form-group">
+    <label for="body">Body</label>
+    {{textarea value=body cols="50" rows="6" class="form-control" id="body" placeholder='Enter Body'}}
+  </div>
+
+  <button {{action "done" this}} class="btn btn-default">Done</button><button {{action "cancel" this}} class="btn btn-default">Cancel</button>
+</form>
+
+What we're doing here is setting up double bindings between the new post model returned by the route into the input and text are helper by setting the respective value properties.
+
+Once this is done make sure your running ember server ( exercise3 dir, ember server) and navigate to the app url :
+http://localhost:4200/posts
+
+Then click on the New Post button, you should now see a simple new post form.
+<screen grab>
+
+If you type a title you should see it showing up in the posts list, this is the double binding at work.
+
+We have a problem, in that if you click on the done or cancel button nothing happens or more like you'll get an error in the consul :
+Nothing handled the action 'done'
+
+Controller Actions
+------------------
+Lets go and create some actions in the posts/new.js controller to handle these actions.
+First we'll need to create a new controller, note that ember is automagically creating a controller, if we want anymore some usable functionality we need to create our own but following the conventions.
+As we have a route of posts/new we need to create a controller that reflects this naming standard, so open your terminal, make sure your in the exercise3 dir and type :
+ember g controller posts/new
+
+you should see the following output :
+installing
+  create app/controllers/posts/new.js
+installing
+  create tests/unit/controllers/posts/new-test.js
+
+Then go open the new controller :
+app/controllers/posts/new.js
+
+and paste the following :
+import Ember from 'ember';
+
+// needs to be an ObjectController because we're working on 1 object!!
+export default Ember.ObjectController.extend({
   actions: {
-    save: function() {
+    done: function() {
       var self = this;
-      this.get('model').save().then(function() {
-        self.transitionToRoute('posts.index');
-      }, function(post) {
-        console.log('Error saving post: ' + post.get('title'));
-        self.transitionToRoute('posts');
+      this.get('model').save().then(function(post){
+        self.transitionToRoute('posts.post.comments', post.get('id'));
+      }, function(err) {
+        console.log(err);
       });
     },
-    cancel: function() {
-      this.get('model').deleteRecord();
+    cancel : function(post){
+      post.destroyRecord();
       this.transitionToRoute('posts');
     }
   }
+});
+
+Go back to the browser, click the 'New Post' button write a post and click done ...
+Your post should now show up in your list and be saved by ember-data.
+Try this again and press cancel, you should see that the new post model has been destroyed.
+   
+The done action :
+here we retrieve the current model ( new posts model ) and save it, simple ... although you'll notice we're dealing with a deferred hence the .then closure.  When saving a record we would normally do a post/put to the server as a result we need to defer further execution.  so in our case we don't transition until the post has been completed.
+
+The cancle action :
+With the destroyRecord we can move on immediately and let the destroy happen in the background.
+
+At this point you'll probably thinking about the comments that we're redirected to.
+
+Add comments
+------------
+Lets go ahead and create the add comments button.
+
+first create a route for the comments :
+
+4. component and service 
+
+Login component
+add the service
+amending user to blog
+
+New comment
+
+ember g controller posts/post/comments
+open controllers/posts/post/comments
+Change controller type to ArrayController ( it contains an array of comments !)
 ```
+export default Ember.ArrayController.extend({
+```
+open up 
+routes/posts/post/comments.js
+paste the following over the file :
 
-Test your changes in the browser and verify that you are able to create a new blogpost. 
+import Ember from 'ember';
 
-![](https://cloud.githubusercontent.com/assets/2729161/5665719/9cb8f5f0-975a-11e4-9999-75c7be3d7b22.png)
+export default Ember.Route.extend({
+  model: function() {
+    var postModel = this.modelFor('posts.post');
+    return postModel.get('comments');
+  }
+});
+  
+This will prepare the model(s) for the comments controller
+
+Ammend the comments hbs template with an add button :
+open :
+app/templates/posts/post/comments.hbs
+
+and paste the following :
+
+<div class="page-header">
+  <h1>Comments</h1>
+</div>
+<ul class='comments'>
+  {{#each comment in model}}
+    <li class="alert alert-info">{{comment.body}}</li>
+  {{/each}}
+</ul>
+<hr>
+{{#if isCommenting}}
+  <form>
+    <div class="form-group">
+      <label for="commentText">Comment :</label>
+      {{textarea value=commentText cols="50" rows="6" class="form-control" id="commentText"}}
+    </div>
+    <button {{action "post" this}} class="btn btn-default">Post</button>
+  </form>
+{{else}}
+  <button {{action "addComment" this}} class="btn btn-default">Add Comment</button>
+{{/if}}
+{{outlet}}
+
+if you go back to your browser you'l notice that the add comment button will appear.
+We need to cover the action of that button
+
+Add comment Action
+------------------
+enter the following command :
+ember g controller posts/post/comments
+
+open :
+exercise3/app/controllers/posts/post/comments.js
+
+and copy the following over the file :
+import Ember from 'ember';
+
+export default Ember.ArrayController.extend({
+  // retrieve the post model
+  needs: "posts/post",
+  postModel: Ember.computed.alias("controllers.posts/post.model"),
+
+  // controlls the visibility of the comments text area
+  isCommenting : false,
+
+  commentText : '',
+  actions : {
+    post : function(){
+      var self = this;
+      var postModel = this.get('postModel');
+      var now = new Date();
+      var comment = self.store.createRecord('comment', {
+        body : self.get('commentText'),
+        date: now,
+        post: postModel
+      });
+
+
+      comment.save().then(function(){
+        postModel.get('comments').then(function(comments){
+          comments.addObject(comment);
+          postModel.save().then(
+            function(){
+              self.set('commentText', '');
+              self.set('isCommenting', false);
+            },
+            function (error) {
+              console.log("API error occured - " + error.responseText);
+              alert("An error occured - REST API not available - Please try again");
+            });
+        });
+      }, function(err) {
+        console.log(err);
+      });
+
+    },
+    addComment : function(){
+      this.set('isCommenting', true);
+    }
+  }
+});
+
+
+Some explaing is required as to how the properties on the comments.hbs template relate back to the comments.js controller.
+
+Edit posts
+------------------
+To edit posts we first need an edit button.
+open:
+exercise3/app/templates/posts/post.hbs
+
+paste the following :
+{{#if isEditing}}
+  {{partial "posts/p-edit"}}
+{{else}}
+  <button {{action "edit" this}} class="btn btn-default">Edit</button>
+{{/if}}
+<h3>{{title}}</h3>
+<p>{{body}}</p>
+<hr>
+{{outlet}}
+
+Now add an action to the posts/post controller, so first create the post controller :
+
+open :
+exercise3/app/controllers/posts/post.js
+
+and paste the following :
+
+import Ember from 'ember';
+
+export default Ember.ObjectController.extend({
+  isEditing : false,
+  actions : {
+    edit : function(){
+      this.set('isEditing', true);
+    },
+    done : function(post){
+      this.set('isEditing', false);
+      post.save();
+    },
+    cancel : function(post){
+      post.rollback();
+      this.set('isEditing', false);
+      this.transitionToRoute('posts.post.comments', post.get('id'));
+    }
+  }
+});
+
+This will cover the actions of the edit button, although if you closely look at the post.hbs template you'll notice :
+{{#if isEditing}}
+  {{partial "posts/p-edit"}}
+{{else}}
+
+Partial edit form
+-----------------
+We'll create a partial template that includes the post form, which we can share between the new post and edit post.
+enter the following :
+ember g template posts/p-edit
+
+open :
+exercise3/app/templates/posts/p-edit.hbs
+
+and paste the following :
+<form>
+  <div class="form-group">
+    <label for="title">Title</label> with de
+    {{input type='text' value=title class="form-control" id="title" placeholder='Enter Title'}}
+  </div>
+  <div class="form-group">
+    <label for="body">Body</label>
+    {{textarea value=body cols="50" rows="6" class="form-control" id="body" placeholder='Enter Body'}}
+  </div>
+
+  <button {{action "done" this}} class="btn btn-default">Done</button><button {{action "cancel" this}} class="btn btn-default">Cancel</button>
+</form>
+
+Add the p-edit.hbs partial to the posts/new.hbs.
+open :
+exercise3/app/templates/posts/new.hbs
+
+paste the following over the file :
+
+<h2>New Post</h2>
+<hr>
+{{partial "posts/p-edit"}}
+
+{{outlet}}
+
+
+notice that we're replacing the form with the partial
+
+At this point we now have a fully editable blog with comments.
+We have one problem in that when we refresh the page our edits vanish ...
+It's time to talk to the backend.  This is done by changing the application adapter to a rest adapter.
+
+open :
+exercise3/app/adapters/application.js
+
+and paste the following over the file :
+
+import DS from 'ember-data';
+
+export default DS.RESTAdapter.extend({
+    namespace: 'api'
+});
+
+The data may have vanished.. in which case we need to reset the database.
+Navigate to :
+http://localhost:4200/api/data/reset
+
+This will reset the mongodb default data.
+
+Go back to :
+http://localhost:4200/posts/
+
+and you should see the default data.
+Try adding a post and then refreshing after clicking the done button.
+The post should have been persisted ..
