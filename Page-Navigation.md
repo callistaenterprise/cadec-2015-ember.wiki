@@ -81,7 +81,7 @@ Paste the following :
 <h2>New Post</h2>
 {{outlet}}
 ```
-----
+
 
 Lets create a button that will link us to the new page
 open :
@@ -130,17 +130,18 @@ you should now see the 'New Post' button
 When you click the 'New Post' button you should be redirected to the posts/new route.
 We have now created a subroute to the posts resource ( route ).  Remember that a resource is a route that can contain nested routes/resources.
 Its time to create a new post form and bind it to a newly created post model.
-----
+
 
 ### The routes model hook and template
----------------------
+
 A controller always gets it's model from the router by overriding the routes model function or setting it directly by overriding the routes setUpController function.
 In our case we're going to override the Routes model function and return a newly created post model.
 
 open the new.js route :
-exercise3/app/routes/posts/new.js
+`exercise3/app/routes/posts/new.js`
 
 Paste the following into the file :
+```
 import Ember from 'ember';
 
 export default Ember.Route.extend({
@@ -148,11 +149,14 @@ export default Ember.Route.extend({
     return this.store.createRecord('post');
   }
 });
+```
 
 Then open :
-exercise3/app/templates/posts/new.hbs
+
+`exercise3/app/templates/posts/new.hbs`
 
 and paste the following :
+```
 <form>
   <div class="form-group">
     <label for="title">Title</label>
@@ -165,6 +169,7 @@ and paste the following :
 
   <button {{action "done" this}} class="btn btn-default">Done</button><button {{action "cancel" this}} class="btn btn-default">Cancel</button>
 </form>
+```
 
 What we're doing here is setting up double bindings between the new post model returned by the route into the input and text are helper by setting the respective value properties.
 
@@ -179,23 +184,26 @@ If you type a title you should see it showing up in the posts list, this is the 
 We have a problem, in that if you click on the done or cancel button nothing happens or more like you'll get an error in the consul :
 Nothing handled the action 'done'
 
-Controller Actions
-------------------
+### Controller Actions
+
 Lets go and create some actions in the posts/new.js controller to handle these actions.
 First we'll need to create a new controller, note that ember is automagically creating a controller, if we want anymore some usable functionality we need to create our own but following the conventions.
 As we have a route of posts/new we need to create a controller that reflects this naming standard, so open your terminal, make sure your in the exercise3 dir and type :
 ember g controller posts/new
 
 you should see the following output :
+```
 installing
   create app/controllers/posts/new.js
 installing
   create tests/unit/controllers/posts/new-test.js
+```
 
 Then go open the new controller :
-app/controllers/posts/new.js
+`app/controllers/posts/new.js`
 
 and paste the following :
+```
 import Ember from 'ember';
 
 // needs to be an ObjectController because we're working on 1 object!!
@@ -215,43 +223,39 @@ export default Ember.ObjectController.extend({
     }
   }
 });
+```
 
 Go back to the browser, click the 'New Post' button write a post and click done ...
 Your post should now show up in your list and be saved by ember-data.
 Try this again and press cancel, you should see that the new post model has been destroyed.
    
-The done action :
+#### The done action :
 here we retrieve the current model ( new posts model ) and save it, simple ... although you'll notice we're dealing with a deferred hence the .then closure.  When saving a record we would normally do a post/put to the server as a result we need to defer further execution.  so in our case we don't transition until the post has been completed.
 
-The cancle action :
+#### The cancel action :
 With the destroyRecord we can move on immediately and let the destroy happen in the background.
 
 At this point you'll probably thinking about the comments that we're redirected to.
 
-Add comments
-------------
-Lets go ahead and create the add comments button.
+### Add comments
 
-first create a route for the comments :
+Lets go ahead and create the add comments button and a comments controller.  We've already created the route in the previous exercise so just continue with the following :
 
-4. component and service 
+`ember g controller posts/post/comments`
 
-Login component
-add the service
-amending user to blog
+open: controllers/posts/post/comments
 
-New comment
-
-ember g controller posts/post/comments
-open controllers/posts/post/comments
 Change controller type to ArrayController ( it contains an array of comments !)
+
 ```
 export default Ember.ArrayController.extend({
 ```
-open up 
-routes/posts/post/comments.js
+
+open: 
+`routes/posts/post/comments.js`
 paste the following over the file :
 
+```
 import Ember from 'ember';
 
 export default Ember.Route.extend({
@@ -260,15 +264,17 @@ export default Ember.Route.extend({
     return postModel.get('comments');
   }
 });
-  
+```
+
 This will prepare the model(s) for the comments controller
 
 Ammend the comments hbs template with an add button :
 open :
-app/templates/posts/post/comments.hbs
+`app/templates/posts/post/comments.hbs`
 
 and paste the following :
 
+```
 <div class="page-header">
   <h1>Comments</h1>
 </div>
@@ -290,19 +296,21 @@ and paste the following :
   <button {{action "addComment" this}} class="btn btn-default">Add Comment</button>
 {{/if}}
 {{outlet}}
+```
 
 if you go back to your browser you'l notice that the add comment button will appear.
 We need to cover the action of that button
 
-Add comment Action
-------------------
+#### Add comment Action
+
 enter the following command :
-ember g controller posts/post/comments
+`ember g controller posts/post/comments`
 
 open :
-exercise3/app/controllers/posts/post/comments.js
+`exercise3/app/controllers/posts/post/comments.js`
 
 and copy the following over the file :
+```
 import Ember from 'ember';
 
 export default Ember.ArrayController.extend({
@@ -349,7 +357,7 @@ export default Ember.ArrayController.extend({
     }
   }
 });
-
+```
 
 Some explaing is required as to how the properties on the comments.hbs template relate back to the comments.js controller.
 
