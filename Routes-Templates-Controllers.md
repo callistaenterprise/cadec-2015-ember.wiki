@@ -158,7 +158,7 @@ export default Router;
 
 You'll notice that we needed to nest the comments route inside the posts/post.
 
-Now we need to edit the precreated template _app/templates/posts/post/comments.js_ to list all comments of the current post:
+Now we need to edit the precreated template _exercise2/app/templates/posts/post/comments.hbs_ to list all comments of the current post:
 ```
 <div class="page-header">
   <h1>Comments</h1>
