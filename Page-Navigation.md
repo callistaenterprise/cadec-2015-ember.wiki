@@ -35,9 +35,7 @@ Now you are ready to start the ember application:
 
           ember server
 
-### 3. Generate route for URL _/posts/new_
-
-#### Creating a new post
+### 3. New post route for URL _/posts/new_
 
 go into the exercise3 dir :
 `cd exercise3/`
@@ -56,7 +54,7 @@ installing
 ```
 
 open the main router :
-exercise3/app/router.js
+`exercise3/app/router.js`
 
 you should see that a new sub route has been ammended to the routing map :
 
@@ -75,6 +73,7 @@ Router.map( function() {
     }, function() {
       this.route("comments");
     });
+    // the new subroute
     this.route("new");
   });
 });
@@ -142,7 +141,7 @@ We have now created a subroute to the posts resource ( route ).  Remember that a
 Its time to create a new post form and bind it to a newly created post model.
 
 
-### The routes model hook and template
+### 4. Model override in the posts/new route
 
 A controller always gets it's model from the router by overriding the routes model function or setting it directly by overriding the routes setUpController function.
 In our case we're going to override the Routes model function and return a newly created post model.
@@ -166,6 +165,7 @@ Then open :
 `exercise3/app/templates/posts/new.hbs`
 
 and paste the following :
+
 ```
 <form>
   <div class="form-group">
@@ -187,14 +187,13 @@ Once this is done make sure your running ember server ( exercise3 dir, ember ser
 http://localhost:4200/posts
 
 Then click on the New Post button, you should now see a simple new post form.
-<screen grab>
 
 If you type a title you should see it showing up in the posts list, this is the double binding at work.
 
 We have a problem, in that if you click on the done or cancel button nothing happens or more like you'll get an error in the consul :
 Nothing handled the action 'done'
 
-### Controller Actions
+### 5. New post Controller 
 
 Lets go and create some actions in the posts/new.js controller to handle these actions.
 First we'll need to create a new controller, note that ember is automagically creating a controller, if we want anymore some usable functionality we need to create our own but following the conventions.
@@ -235,6 +234,8 @@ export default Ember.ObjectController.extend({
 });
 ```
 
+#### 5.1 New post actions
+
 Go back to the browser, click the 'New Post' button write a post and click done ...
 Your post should now show up in your list and be saved by ember-data.
 Try this again and press cancel, you should see that the new post model has been destroyed.
@@ -247,8 +248,9 @@ With the destroyRecord we can move on immediately and let the destroy happen in 
 
 At this point you'll probably thinking about the comments that we're redirected to.
 
-### Add comments
+### 6. Add comments
 
+#### 6.1. Comments controller
 Lets go ahead and create the add comments button and a comments controller.  We've already created the route in the previous exercise so just continue with the following :
 
 `ember g controller posts/post/comments`
@@ -308,10 +310,10 @@ and paste the following :
 {{outlet}}
 ```
 
-if you go back to your browser you'l notice that the add comment button will appear.
-We need to cover the action of that button
+#### 6.2. Comments Action
 
-#### Add comment Action
+if you go back to your browser you'll notice that the add comment button will appear.
+We need to cover the action of that button
 
 enter the following command :
 `ember g controller posts/post/comments`
@@ -371,7 +373,7 @@ export default Ember.ArrayController.extend({
 
 Some explaing is required as to how the properties on the comments.hbs template relate back to the comments.js controller.
 
-#### Edit posts
+### 7. Edit posts
 
 To edit posts we first need an edit button.
 open:
@@ -419,14 +421,14 @@ export default Ember.ObjectController.extend({
 });
 ```
 
+### 7. Partial edit template
+
 This will cover the actions of the edit button, although if you closely look at the post.hbs template you'll notice :
 ```
 {{#if isEditing}}
   {{partial "posts/p-edit"}}
 {{else}}
 ```
-
-##### Partial edit form
 
 We'll create a partial template that includes the post form, which we can share between the new post and edit post.
 enter the following :
@@ -469,6 +471,8 @@ notice that we're replacing the form with the partial
 At this point we now have a fully editable blog with comments.
 We have one problem though, in that when we refresh the page our edits vanish ...
 It's time to talk to the backend.  This is done by changing the application adapter to a rest adapter.
+
+### 8. Switching to the RestAdapter
 
 open :
 `exercise3/app/adapters/application.js`
