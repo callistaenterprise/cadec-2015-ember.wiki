@@ -12,7 +12,8 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 ### 2. Install Node and Bower dependencies
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
-
+     
+     $ cd exercise 2
      $ npm install
      $ bower install
 
@@ -21,12 +22,12 @@ Now you are ready to start the ember application:
 
           ember server
 
-### 3. Generate route for URL _/posts_
+### 3. Generate resource/route for URL _/posts_
 Our main URL will be _/posts_ so let's generate a route to map the URL with. Issue following command:
  
-         ember g route posts
+         ember g resource posts
 
-Now we need to bind the _posts_ route with the _post_ model. Change _app/routes/posts.js_ by adding following:
+Now we need to bind the _posts_ route with the _post_ model. Change _exercise2/app/routes/posts.js_ by adding following:
 
         model: function() {
           return this.store.find('post');
@@ -63,7 +64,7 @@ Every _route_ by convention should be backed by a corresponding template. When e
 </div>
 ```
 
-Finally let's our changes in the browser and make sure that all post.titles are listed on the url _http://localhost:4200/posts_.
+Finally let's see our changes in the browser and make sure that all post.titles are listed on the url _http://localhost:4200/posts_.
 
 
 ### 3. Generate route for URL _/posts/post_
