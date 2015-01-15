@@ -1,17 +1,18 @@
 ## Exercise 3 - The Goal
 In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
-It includes the following steps :
+It includes the following steps :+1: 
+
 1. Getting the code
 2. Installing npm and bower
 3. New post route
 4. Model override in the posts/new route
 5. New post Controller
-5.1.   New post actions
+ 1. New post actions
 6. Add Comments
-6.1.   Comments controller
-6.2.   Comments actions
+ 1. Comments controller
+ 2. Comments actions
 7. Edit posts
-7.1.   Partial edit template
+ 1. Partial edit template
 8. Switching to the Rest adapter
 
 ### 1. Get the **code** from Github
@@ -24,11 +25,12 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 ### 2. Install Node and Bower dependencies
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
-
+     
+     $ cd exercise3
      $ npm install
      $ bower install
 
-As a result you will now see 2 new folders under your Exercise2: node_modules and bower_components
+As a result you will now see 2 new folders under your Exercise3: node_modules and bower_components
 Now you are ready to start the ember application:
 
           ember server
