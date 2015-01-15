@@ -70,7 +70,7 @@ Finally let's see our changes in the browser and make sure that all post.titles 
 ### 3. Generate route for URL _/posts/post_
 Another URL that we need is going to be _/posts/:id_ so let's generate a route to map the URL with. Issue following command:
 
-         `ember g route posts/post --type resource --path :post_id`
+        ember g route posts/post --type resource --path :post_id
 
 Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change _exercise2/app/routes/posts/post.js_ by adding following:
 
@@ -134,18 +134,29 @@ The third URL that we need is the one for listing the comments of a blogpost. 1G
 
 Next we need to edit application router mappings to group and include _comments_ route under _posts.post_. Your router map should contain following  mappings:
 ```
+import Ember from 'ember';
+import config from './config/environment';
+
+var Router = Ember.Router.extend({
+  location: config.locationType
+});
+
 Router.map( function() {
   this.resource("posts", function() {
+    this.route("new");
     this.resource("posts.post", {
       path: ":post_id"
     }, function() {
-      this.resource("posts.post.comments", {
-        path: "comments"
-      }, function() {});
+      this.route("comments");
     });
   });
 });
+
+export default Router;
+
 ```
+
+You'll notice that we needed to nest the comments route inside the posts/post.
 
 Now we need to edit the precreated template _app/templates/posts/post/comments.js_ to list all comments of the current post:
 ```
@@ -154,7 +165,7 @@ Now we need to edit the precreated template _app/templates/posts/post/comments.j
 </div>
 
 <ul class='comments'>
-  {{#each comment in comments}}
+  {{#each comment in model}}
     <li class="alert alert-info">{{comment.body}}</li>
   {{/each}}
 </ul>
