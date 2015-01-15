@@ -13,7 +13,7 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
      
-     $ cd exercise 2
+     $ cd exercise2
      $ npm install
      $ bower install
 
@@ -70,9 +70,9 @@ Finally let's see our changes in the browser and make sure that all post.titles 
 ### 3. Generate route for URL _/posts/post_
 Another URL that we need is going to be _/posts/:id_ so let's generate a route to map the URL with. Issue following command:
 
-         ember g route posts/post
+         `ember g route posts/post --type resource --path :post_id`
 
-Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change _app/routes/posts/post.js_ by adding following:
+Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change _exercise2/app/routes/posts/post.js_ by adding following:
 
         model: function(params) {
           return this.store.find('post', params.post_id);
@@ -101,13 +101,28 @@ Now we need to edit _app/templates/posts.hbs_ so that every post.title becomes a
         </h4>
 ```
 
-Before we can test the new route we need to edit the application router (app/router.js) so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_:
+At this point we should check that the _exercise2/app/router.js_ has been generetad correctly, so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_ .
+Open _exercise2/app/router.js_ you will have to ammend posts to the name of the post resource ( posts.post ): 
 ```
+  import Ember from 'ember';
+import config from './config/environment';
+
+var Router = Ember.Router.extend({
+  location: config.locationType
+});
+
+Router.map( function() {
   this.resource("posts", function() {
+    this.route("new");
+    
+    // ammend posts so posts.post
     this.resource("posts.post", {
       path: ":post_id"
-    });
+    }, function() {});
   });
+});
+
+export default Router;
 ```
 
 Finally, we are ready to test the change in the browser!
