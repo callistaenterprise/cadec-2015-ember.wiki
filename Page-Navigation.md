@@ -1,10 +1,16 @@
 ## Exercise 3 - The Goal
 In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
-We will guide you through creating a new blog post and its editing.
-A partial template will be used to demonstrate the sharing of the post form.
-The edit blog will introduce actions, for saving and cancelling edits.
-Once this is in place we'll add the ability to add comments.
-And finally we'll transparantly change ember-data to use the RestAdapter to highlight the ability to seemlessy switch from fixtures to a backend rest api.
+It includes the following steps :
+* New post route
+* New post routes model override
+* New post Controller
+  * New post actions
+* Add Comments
+  * Comments controller
+  * Comments actions
+* Edit posts
+  * Partial edit template
+* Switching to the Rest adapter
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
