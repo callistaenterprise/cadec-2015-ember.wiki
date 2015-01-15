@@ -125,8 +125,7 @@ paste the following into posts.hbs :
 </div>
 ```
 
-If your server is not running then :
-go to the exercise3 folder and type the following :
+If your server is not running then cd into the exercise3 folder and type the following :
 
 `ember server`
 
