@@ -6,12 +6,12 @@ It includes the following steps :
 3. New post route
 4. Model override in the posts/new route
 5. New post Controller
-  5.1. New post actions
+5.1.   New post actions
 6. Add Comments
-  6.1. Comments controller
-  6.2 Comments actions
+6.1.   Comments controller
+6.2.   Comments actions
 7. Edit posts
-  6.3 Partial edit template
+7.1.   Partial edit template
 8. Switching to the Rest adapter
 
 ### 1. Get the **code** from Github
