@@ -113,9 +113,7 @@ var Router = Ember.Router.extend({
 
 Router.map( function() {
   this.resource("posts", function() {
-    this.route("new");
-    
-    // ammend posts so posts.post
+    // ammend posts to post name so posts.post
     this.resource("posts.post", {
       path: ":post_id"
     }, function() {});
