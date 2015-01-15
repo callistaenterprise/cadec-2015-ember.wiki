@@ -1,16 +1,18 @@
 ## Exercise 3 - The Goal
 In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
 It includes the following steps :
-* New post route
-* New post routes model override
-* New post Controller
-  * New post actions
-* Add Comments
-  * Comments controller
-  * Comments actions
-* Edit posts
-  * Partial edit template
-* Switching to the Rest adapter
+1. Getting the code
+2. Installing npm and bower
+3. New post route
+4. Model override in the posts/new route
+5. New post Controller
+  5.1. New post actions
+6. Add Comments
+  6.1. Comments controller
+  6.2 Comments actions
+7. Edit posts
+  6.3 Partial edit template
+8. Switching to the Rest adapter
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
