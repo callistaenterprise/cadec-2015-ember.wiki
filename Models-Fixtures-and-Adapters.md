@@ -3,7 +3,7 @@ Let's get started!
 
 ## Exercise 1 - The Goal
 In this exercise you will become a friend with the big "M" in the MVC pattern, in other words you will exercise _Ember data_ Models with "fixtures". You will create the domain model for our new BlogPost app.
-After completing this exercise you will have a basic understanding of EmberData and it's Models.
+After completing this exercise you will have a basic understanding of EmberData.
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise1**
@@ -15,11 +15,12 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 ### 2. Install Node and Bower dependencies
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
-
+       
+       cd exercise1
        npm install
        bower install
 
-As a result you will now see 2 new folders under your Exercise1: node_modules and bower_components
+As a result you will now see 2 new folders under your exercise1: node_modules and bower_components
 
 
 ### 2. Create _post_ model with **ember-cli**
