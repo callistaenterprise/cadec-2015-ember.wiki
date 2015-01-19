@@ -115,15 +115,12 @@ When you click the 'New Post' button you should be redirected to the _posts/new_
 We have now created a subroute to the posts resource ( route ).  Remember that a resource is a route that can contain nested routes/resources.
 
 
-### 4. Model override in the posts/new route
+### 4. Override  _model_ in the posts/new route
 
 A controller always gets it's model from the router by overriding the routes model function or setting it directly by overriding the routes setUpController function.
 In our case we're going to override the Routes model function and return a newly created post model.
 
-open the new.js route :
-`exercise3/app/routes/posts/new.js`
-
-Paste the following into the file :
+Open route _exercise3/app/routes/posts/new.js_ and edit it like follows:
 ```
 import Ember from 'ember';
 
@@ -134,11 +131,7 @@ export default Ember.Route.extend({
 });
 ```
 
-Then open :
-
-`exercise3/app/templates/posts/new.hbs`
-
-and paste the following :
+Then open template _exercise3/app/templates/posts/new.hbs_ and edit it like follows:
 
 ```
 <form>
@@ -155,26 +148,26 @@ and paste the following :
 </form>
 ```
 
-What we're doing here is setting up double bindings between the new post model returned by the route into the input and text are helper by setting the respective value properties.
+What we're doing here is setting up double bindings between the new post model returned by the route into the input and text area helper by setting the respective value properties.
 
-Once this is done make sure your running ember server ( exercise3 dir, ember server) and navigate to the app url :
-http://localhost:4200/posts
+Once this is done make sure your running ember server ( exercise3 dir) and navigate to the URL _http://localhost:4200/posts_
 
-Then click on the New Post button, you should now see a simple new post form.
+Click on the _New Post_ button, you should now see a simple new post form.
 
 If you type a title you should see it showing up in the posts list, this is the double binding at work.
 
-We have a problem, in that if you click on the done or cancel button nothing happens or more like you'll get an error in the consul :
-Nothing handled the action 'done'
+[[images/Exercise3_NewPost_form.png]]
 
-### 5. New post Controller 
 
-Lets go and create some actions in the posts/new.js controller to handle these actions.
-First we'll need to create a new controller, note that ember is automagically creating a controller, if we want anymore some usable functionality we need to create our own but following the conventions.
-As we have a route of posts/new we need to create a controller that reflects this naming standard, so open your terminal, make sure your in the exercise3 dir and type :
-ember g controller posts/new
+### 5. Generate _New post_ Controller 
+We have a problem, in that if you click on the done or cancel button nothing happens or more like you'll get an error in the console : _Nothing handled the action 'done'_.
 
-you should see the following output :
+To solve this we'll need to create a new controller, note that ember is automagically creating a controller, if we want anymore some usable functionality we need to create our own but following the conventions. 
+As we have a route of _posts/new_ we need to create a controller that reflects this naming standard, so open your terminal, make sure your in the **exercise3** directory and run following command:
+
+      ember g controller posts/new
+
+You should see the following output :
 ```
 installing
   create app/controllers/posts/new.js
@@ -182,10 +175,8 @@ installing
   create tests/unit/controllers/posts/new-test.js
 ```
 
-Then go open the new controller :
-`app/controllers/posts/new.js`
-
-and paste the following :
+Lets go and create some actions in the _exercise3/app/controllers/posts/new.js_ controller to handle actions _done_ and _cancel_.
+Open the new controller _exercise3/app/controllers/posts/new.js_ and edit as follows:
 ```
 import Ember from 'ember';
 
@@ -208,16 +199,16 @@ export default Ember.ObjectController.extend({
 });
 ```
 
-#### 5.1 New post actions
+#### 5.1 Test and verify the _new post_ action
 
 Go back to the browser, click the 'New Post' button write a post and click done ...
 Your post should now show up in your list and be saved by ember-data.
 Try this again and press cancel, you should see that the new post model has been destroyed.
    
-#### The done action :
+##### The done action
 here we retrieve the current model ( new posts model ) and save it, simple ... although you'll notice we're dealing with a deferred hence the .then closure.  When saving a record we would normally do a post/put to the server as a result we need to defer further execution.  so in our case we don't transition until the post has been completed.
 
-#### The cancel action :
+#### 5.2 Test and verify the _cancel_ action
 With the destroyRecord we can move on immediately and let the destroy happen in the background.
 
 At this point you'll probably thinking about the comments that we're redirected to.
