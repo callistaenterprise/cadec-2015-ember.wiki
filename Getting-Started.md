@@ -6,9 +6,9 @@ Welcome to the cadec-2015-ember wiki!
 
 ## Getting started with Ember.js
 In this part of our tutorial we will focus on establishing your local development environment, and to do so you will need to install several tools. 
-Once you have the tools installed locally you will finalize this exercise by generating/creating a structure for the application we'll be building throughout this tutorial.
 
 Please continue by following the steps below.
+
 ### 1. Node.js
 The way we recommend using Ember is via the ember-cli utility. It requires **[node.js](http://nodejs.org/download)**, which you can get by downloading and running the installer for your platform. There are some [additional tips for Windows users](http://www.ember-cli.com/#solving-performance-issues-on-windows).
 
