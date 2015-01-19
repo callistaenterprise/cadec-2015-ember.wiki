@@ -1,19 +1,7 @@
 ## Exercise 3 - The Goal
 In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
-It includes the following steps :+1: 
 
-1. Getting the code
-2. Installing npm and bower
-3. New post route
-4. Model override in the posts/new route
-5. New post Controller
- 1. New post actions
-6. Add Comments
- 1. Comments controller
- 2. Comments actions
-7. Edit posts
- 1. Partial edit template
-8. Switching to the Rest adapter
+Proceed by following the steps below.
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
@@ -35,16 +23,13 @@ Now you are ready to start the ember application:
 
           ember server
 
-### 3. New post route for URL _/posts/new_
-
-go into the exercise3 dir :
-`cd exercise3/`
-
-create the new route
+### 3. Generate a new post route for URL _/posts/new_
+Go into the exercise3 dir( if not already there): `cd exercise3/`
+Create the new route by running following command
 
 `ember g route posts/new`
 
-this will create a route, a template and a test :
+This will create a route, a template and a test :
 ```
 installing
   create app/routes/posts/new.js
@@ -53,10 +38,8 @@ installing
   create tests/unit/routes/posts/new-test.js
 ```
 
-open the main router :
-`exercise3/app/router.js`
-
-you should see that a new sub route has been ammended to the routing map :
+Now open the main router _exercise3/app/router.js_. 
+You should see that a new sub route has been ammended to the routing map :
 
 ```
 import Ember from 'ember';
@@ -68,35 +51,29 @@ var Router = Ember.Router.extend({
 
 Router.map( function() {
   this.resource("posts", function() {
+    this.route("new");
     this.resource("posts.post", {
       path: ":post_id"
     }, function() {
       this.route("comments");
     });
-    // the new subroute
-    this.route("new");
   });
 });
 
 export default Router;
 ```
 
-##### Add a new heading to the new template :
-open :
-exercise3/app/templates/posts/new.hbs
-
-Paste the following :
+#### 3.1 Add heading to the _new.hbs_ template
+Open _exercise3/app/templates/posts/new.hbs_ edit it like follows:
 ```
 <h2>New Post</h2>
 {{outlet}}
 ```
 
 
-Lets create a button that will link us to the new page
-open :
-`exercise3/app/templates/posts.hbs`
-
-paste the following into posts.hbs :
+#### 3.2 Add _New Post_ button
+Lets create a button that will link us to the /posts/new URL.
+Open _exercise3/app/templates/posts.hbs_ and add a link to the _/posts/new_ URL like follows :
 ```
 <div>
   <h1>Posts</h1>
@@ -125,19 +102,17 @@ paste the following into posts.hbs :
 </div>
 ```
 
-If your server is not running then cd into the exercise3 folder and type the following :
+If your server is not running then start it by following command:
 
-`ember server`
+`exercise3/ember server`
 
-then 
-navigate to the below in your browser :
-http://localhost:4200/posts
+Navigate to _http://localhost:4200/posts_ in your browser. You should now see the 'New Post' button.
 
-you should now see the 'New Post' button
+When you click the 'New Post' button you should be redirected to the _posts/new_ route.
 
-When you click the 'New Post' button you should be redirected to the posts/new route.
+[[images/Exercise3_NewPost_button.png]]
+
 We have now created a subroute to the posts resource ( route ).  Remember that a resource is a route that can contain nested routes/resources.
-Its time to create a new post form and bind it to a newly created post model.
 
 
 ### 4. Model override in the posts/new route
