@@ -211,45 +211,21 @@ here we retrieve the current model ( new posts model ) and save it, simple ... a
 #### 5.2 Test and verify the _cancel_ action
 With the destroyRecord we can move on immediately and let the destroy happen in the background.
 
-At this point you'll probably thinking about the comments that we're redirected to.
 
 ### 6. Add comments
-
+At this point you'll probably thinking about the comments that we're redirected to.
 #### 6.1. Comments controller
-Lets go ahead and create the add comments button and a comments controller.  We've already created the route in the previous exercise so just continue with the following :
+Lets go ahead and create the _Add comment_ button and a _comments_ controller.  We've already created the route in the previous exercise so just continue with the following :
 
 `ember g controller posts/post/comments`
 
-open: controllers/posts/post/comments
-
-Change controller type to ArrayController ( it contains an array of comments !)
+Open _exercise3/app/controllers/posts/post/comments_ change controller type to ArrayController ( it contains an array of comments !):
 
 ```
 export default Ember.ArrayController.extend({
 ```
 
-open: 
-`routes/posts/post/comments.js`
-paste the following over the file :
-
-```
-import Ember from 'ember';
-
-export default Ember.Route.extend({
-  model: function() {
-    var postModel = this.modelFor('posts.post');
-    return postModel.get('comments');
-  }
-});
-```
-
-This will prepare the model(s) for the comments controller
-
-Ammend the comments hbs template with an add button :
-open :
-`app/templates/posts/post/comments.hbs`
-
-and paste the following :
+Amend template _exercise3/app/templates/posts/post/comments.hbs_ by adding an _Add Comment_ button:
 
 ```
 <div class="page-header">
@@ -275,18 +251,13 @@ and paste the following :
 {{outlet}}
 ```
 
-#### 6.2. Comments Action
+Verify that the _Add Comment_ button apears by browsing to _http://localhost:4200/posts/1_
+[[images/Exercise3_AddComment_button]]
 
-if you go back to your browser you'll notice that the add comment button will appear.
-We need to cover the action of that button
+#### 6.2. Add Comment Action
+We need to cover the action of the _Add Comment_ button, to amend the controller.
 
-enter the following command :
-`ember g controller posts/post/comments`
-
-open :
-`exercise3/app/controllers/posts/post/comments.js`
-
-and copy the following over the file :
+Open  _exercise3/app/controllers/posts/post/comments.js_ and amend like follows:
 ```
 import Ember from 'ember';
 
@@ -335,8 +306,7 @@ export default Ember.ArrayController.extend({
   }
 });
 ```
-
-Some explaing is required as to how the properties on the comments.hbs template relate back to the comments.js controller.
+POST NOT WORKING!!
 
 ### 7. Edit posts
 
