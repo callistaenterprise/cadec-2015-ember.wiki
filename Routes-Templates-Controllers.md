@@ -306,15 +306,13 @@ export default Ember.ArrayController.extend({
   }
 });
 ```
-POST NOT WORKING!!
 
-### 7. Edit posts
+Test in your browser that you can add new comments on existing posts.
 
-To edit posts we first need an edit button.
-open:
-`exercise3/app/templates/posts/post.hbs`
+### 7. Edit post
 
-paste the following :
+To edit a post we first need an edit button.
+Open _exercise3/app/templates/posts/post.hbs_ and the _Edit_ button like follows:
 ```
 {{#if isEditing}}
   {{partial "posts/p-edit"}}
@@ -327,12 +325,13 @@ paste the following :
 {{outlet}}
 ```
 
-Now add an action to the posts/post controller, so first create the post controller :
+#### 7.1 Add _Edit_ post action handler
+We need to add a custom action to the _posts/post_ controller that will handle _Edit_ action from the _posts/post_ route. 
+First let's create the _posts/post_ controller :
 
-open :
-`exercise3/app/controllers/posts/post.js`
+      ember g controller posts/post
 
-and paste the following :
+Open _exercise3/app/controllers/posts/post.js_ and amend like follows:
 
 ```
 import Ember from 'ember';
@@ -355,10 +354,10 @@ export default Ember.ObjectController.extend({
   }
 });
 ```
+This will cover the actions of the edit button.
 
-### 7. Partial edit template
-
-This will cover the actions of the edit button, although if you closely look at the post.hbs template you'll notice :
+#### 7.2  Partial template
+We have added handler that will cover the actions of the edit button, although if you closely look at the _exercise3/app/templates/posts/post.hbs _template you'll notice :
 ```
 {{#if isEditing}}
   {{partial "posts/p-edit"}}
@@ -366,13 +365,10 @@ This will cover the actions of the edit button, although if you closely look at 
 ```
 
 We'll create a partial template that includes the post form, which we can share between the new post and edit post.
-enter the following :
+To create the partial template run following command:
 `ember g template posts/p-edit`
 
-open :
-`exercise3/app/templates/posts/p-edit.hbs`
-
-and paste the following :
+Open _exercise3/app/templates/posts/p-edit.hbs_ and paste the following :
 ```
 <form>
   <div class="form-group">
@@ -388,11 +384,7 @@ and paste the following :
 </form>
 ```
 
-Add the p-edit.hbs partial to the posts/new.hbs.
-open :
-`exercise3/app/templates/posts/new.hbs`
-
-paste the following over the file :
+Add the _p-edit.hbs_ partial to the _exercise3/app/templates/posts/new.hbs_. The template should look like following:
 ```
 <h2>New Post</h2>
 <hr>
@@ -401,7 +393,7 @@ paste the following over the file :
 {{outlet}}
 ```
 
-notice that we're replacing the form with the partial
+Notice that we're replacing the form with the partial.
 
 At this point we now have a fully editable blog with comments.
 We have one problem though, in that when we refresh the page our edits vanish ...
