@@ -252,7 +252,7 @@ Amend template _exercise3/app/templates/posts/post/comments.hbs_ by adding an _A
 ```
 
 Verify that the _Add Comment_ button apears by browsing to _http://localhost:4200/posts/1_
-[[images/Exercise3_AddComment_button]]
+[[images/Exercise3_AddComment_button.png]]
 
 #### 6.2. Add Comment Action
 We need to cover the action of the _Add Comment_ button, to amend the controller.
@@ -396,6 +396,9 @@ Add the _p-edit.hbs_ partial to the _exercise3/app/templates/posts/new.hbs_. The
 Notice that we're replacing the form with the partial.
 
 At this point we now have a fully editable blog with comments.
+
+[[images/Exercise3_CompleteBlog_fixtureAdapter.png]]
+
 We have one problem though, in that when we refresh the page our edits vanish ...
 It's time to talk to the backend.  This is done by changing the application adapter to a rest adapter.
 
