@@ -27,7 +27,7 @@ EmberData is a library that manages finding models, making changes, and saving t
 
 A model is a class that defines the properties and behavior of the data presented to the user. Anything that the user expects to see if they leave your app and come back later (or if they refresh the page) should be represented by a model.
 
-For our BlogPost application we will need to define a model that will use to describe our Blog-post records.
+For our BlogPost application we will need to define three models that will be used to describe our Blog-post records.
 
 Open up a command prompt and step into _Exercise1_ directory. You should see following contents
 ![](https://cloud.githubusercontent.com/assets/2729161/5646489/318b7a88-967d-11e4-8b0c-b220412c1958.png)
@@ -38,8 +38,8 @@ To create a model with ember-cli is as simple as issuing following command
 
 With this command we are simply telling ember-cli that we want to use the predefined generator for model and and that we want to name the new model "post".
 
-ember-cli will automatically create 2 files for us, _app/models/post.js_ and _tests/unit/models/post-test.js_, with the skeleton code.
-**_app/models/post.js_** should contain following code:
+ember-cli will automatically create 2 files for us, _exercise1/app/models/post.js_ and _exercise1/tests/unit/models/post-test.js_, with the skeleton code.
+**_exercise1/app/models/post.js_** should contain following code:
 
       import DS from 'ember-data';
 
@@ -49,33 +49,36 @@ ember-cli will automatically create 2 files for us, _app/models/post.js_ and _te
 
 
 ### 3. Add properties to _post_ model with "Fixtures"
-Edit _app/models/post.js_ by adding _title_ and _body_ properties + fixture data
+Edit _exercise1/app/models/post.js_ by adding _title_ and _body_ properties and fixture data
 
-     import DS from 'ember-data';
+```
+import DS from 'ember-data';
 
-     var Post = DS.Model.extend({
-       title: DS.attr('string'),
-       body: DS.attr('string'),
-       comments : DS.hasMany('comment', {async:true})
-     });
+var Post = DS.Model.extend({
+  title: DS.attr('string'),
+  body: DS.attr('string'),
+  user: DS.belongsTo('user'),
+  comments : DS.hasMany('comment', {async:true})
+});
 
-     Post.reopenClass({
-       FIXTURES: [
-          {'id':'1', 'title':'Stephens Blog', 'body':'Ember Rocks!', 'comments':['1', '2']},
-          {'id':'2', 'title':'Jonases Blog', 'body':'A host, of golden daffodils', 'comments':['3', '4']},
-          {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud', 'comments':['5', '6']}
-       ]
+Post.reopenClass({
+  FIXTURES : [
+    {'id':'1', 'title':'Stephens Blog', 'body':'Ember Rocks!', 'user':'1', 'comments':['1', '2']},
+    {'id':'2', 'title':'Jonases Blog', 'body':'A host, of golden daffodils', 'user':'2', 'comments':['3', '4']},
+    {'id':'3', 'title':'Sedinas Blog', 'body':'I wandered lonely as a cloud', 'user':'3', 'comments':['5', '6']}
+  ]
 
-     });
+});
 
 
-     export default Post;
+export default Post;
 
+```
 
 ### 4. Inspect in Chrome with Ember Inspector
 To be able to inspect our BlogPost app, we need to start it. Issue following command in your command prompt:
 
-      $ ember server
+      $ exercise1/ember server
 
 Navigate to _http://localhost:4200_ an open DeveloperTools-Ember Inspector.
 Ensure that in-memory DataStore contains our newly created _post_ model/entity:
@@ -86,32 +89,63 @@ Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 This step is very similar to step 2 where we created _post_ model. In this step you will create a new _comment_ model using ember-cli. Use guidelines in step 2 for your help.
 
 ### 6. Add properties to _comment_ model with "Fixtures"
-Edit _app/models/comment.js_ by adding _post_ and _body_ properties + fixture data
+Edit _exercise1/app/models/comment.js_ by adding it's properties and fixture data
 
-        import DS from 'ember-data';
-
-
-        var Comment = DS.Model.extend({
-          post: DS.belongsTo('post'),
-          body: DS.attr('string')
-         });
-
-        Comment.reopenClass({
-           FIXTURES: [
-             {'id':'1', 'body':'A framework for creating ambitous web applications', 'post':'1'},
-             {'id':'2', 'body':'It really is!', 'post':'1'},
-             {'id':'3', 'body':'Beside the lake, beneath the trees', 'post':'2'},
-             {'id':'4', 'body':'Fluttering and dancing in the breeze', 'post':'2'},
-             {'id':'5', 'body':'That floats on high o er vales and hills', 'post':'3'},
-             {'id':'6', 'body':'Continuous as the stars that shine', 'post':'3'}
-           ]
-
-         });
-
-         export default Comment;
+```
+import DS from 'ember-data';
 
 
-### 7. Create _application_ "Fixture" adapter
+var Comment = DS.Model.extend({
+  post: DS.belongsTo('post'),
+  user: DS.belongsTo('user'),
+  body: DS.attr('string'),
+  date: DS.attr('date')
+});
+
+Comment.reopenClass({
+  FIXTURES: [
+    {'id':'1', 'body':'A framework for creating ambitous web applications', 'date':new Date(), 'post':'1', 'user': '3'},
+    {'id':'2', 'body':'It really is!', 'date':new Date(), 'post':'1', 'user': '3'},
+    {'id':'3', 'body':'Beside the lake, beneath the trees', 'date':new Date(), 'post':'2', 'user': '1'},
+    {'id':'4', 'body':'Fluttering and dancing in the breeze', 'date':new Date(), 'post':'2', 'user': '1'},
+    {'id':'5', 'body':'That floats on high o er vales and hills', 'date':new Date(), 'post':'3', 'user': '2'},
+    {'id':'6', 'body':'Continuous as the stars that shine', 'date':new Date(), 'post':'3', 'user': '2'}
+  ]
+
+});
+
+export default Comment;
+```
+
+### 7. Create _user_ model with ember-cli
+This step is very similar to step 2 and where we created _post_ model. In this step you will create a new _user_ model using ember-cli. Use guidelines in step 2 for your help.
+
+### 8. Add properties to _user_ model with "Fixtures"
+Edit _exercise1/app/models/user.js_ by adding it's properties and fixture data
+
+```
+import DS from 'ember-data';
+
+var User = DS.Model.extend({
+  username: DS.attr('string'),
+  email: DS.attr('string'),
+  posts: DS.hasMany('post', {async:true}),
+  comments: DS.hasMany('comment', {async:true})
+});
+
+User.reopenClass({
+  FIXTURES: [
+    {'id':'1','username' : 'stephen','email':'stephen.white@callistaenterprise.se', 'posts' : ['1'], 'comments' : ['3', '4']},
+    {'id':'2','username' : 'sedina','email':'sedina.oruc@callistaenterprise.se', 'posts': ['2'], 'comments' : ['5', '6']},
+    {'id':'3','username' : 'jonas','email':'jonas.behmer@callistaenterprise.com', 'posts': ['3'], 'comments' : ['1', '2']}
+  ]
+
+});
+
+export default User;
+```
+
+### 9. Create a "Fixture" adapter on the application level
 
 Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdapter provides an in memory browser store and is mostly useful for testing and development. 
 
@@ -119,9 +153,9 @@ Let's create a fixture adapter for the entire application(we could do it for spe
 
       $ ember g adapter application
 
-You will find the newly created adapter under _app/adapters/_
+You will find the newly created adapter under _exercise1/app/adapters/_
 
-Edit _app/adapters/application.js_ by changing the type of it to "FixtureAdapter":
+Edit _exercise1/app/adapters/application.js_ by changing the type of it to "FixtureAdapter":
 
      import DS from 'ember-data';
 
@@ -130,11 +164,12 @@ Edit _app/adapters/application.js_ by changing the type of it to "FixtureAdapter
 
 
 
-#### 8. Inspect in Chrome with Ember Inspector
+#### 10. Inspect in Chrome with Ember Inspector
 The DeveloperTools-Console allow us to manipulate with the in-memory DataStore. Having in mind that we added a _FixtureAdapter_ for the application in the prev. step, we should now be able to retrieve the fixture data that we have bound to our _post_  and _comment_ models.
 You can do it by typing following into your DeveloperTools-Console:
 
      store = Exercise1.__container__.lookup('store:main');
+     allUsers = store.find('user');
      allPosts = store.find('post');
      allComments = store.find('comment');
 
