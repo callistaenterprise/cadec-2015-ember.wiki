@@ -13,14 +13,14 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
      
-     $ cd exercise2
-     $ npm install
-     $ bower install
+     cd exercise2
+     npm install
+     bower install
 
-As a result you will now see 2 new folders under your Exercise2: node_modules and bower_components
+As a result you will now see 2 new folders under your exercise2: node_modules and bower_components
 Now you are ready to start the ember application:
 
-          ember server
+      ember server
 
 ### 3. Generate resource/route for URL _/posts_
 Our main URL will be _/posts_ so let's generate a route to map the URL with. Issue following command:
@@ -33,7 +33,7 @@ Now we need to bind the _posts_ route with the _post_ model. Change _exercise2/a
           return this.store.find('post');
         }
 
-Every _route_ by convention should be backed by a corresponding template. When ember-cli generated _posts_ route it automatically generated a template for that as well. So let's just adjust the contents of the precreated _app/templates/posts.hbs_ so that it lists all posts:
+Every _route_ by convention should be backed by a corresponding template. When ember-cli generated _posts_ route it automatically generated a template for that as well. So let's just adjust the contents of the precreated _exercise2/app/templates/posts.hbs_ so that it lists all posts:
 ```
 <div>
   <h1>Posts</h1>
@@ -79,7 +79,7 @@ Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change
         }
 
 
-So let's just adjust the contents of the precreated _app/templates/posts/post.hbs_ so that it displays details of a post. Edit _app/templates/posts/post.hbs_:
+So let's just adjust the contents of the precreated _exercise2/app/templates/posts/post.hbs_ so that it displays details of a post. Edit _exercise2/app/templates/posts/post.hbs_:
 ```
 <div>
     <h1>{{title}}</h1>
@@ -92,7 +92,7 @@ So let's just adjust the contents of the precreated _app/templates/posts/post.hb
 {{outlet}}
 ```
 
-Now we need to edit _app/templates/posts.hbs_ so that every post.title becomes a link to the post-detail URL:
+Now we need to edit _exercise2/app/templates/posts.hbs_ so that every post.title becomes a link to the post-detail URL:
 ```
         <h4>
           {{#link-to 'posts.post' post}}
@@ -102,9 +102,10 @@ Now we need to edit _app/templates/posts.hbs_ so that every post.title becomes a
 ```
 
 At this point we should check that the _exercise2/app/router.js_ has been generetad correctly, so that the defined route mapping for posts.post will match following URL requests _http//localhost:4200/posts/1_ .
+
 Open _exercise2/app/router.js_ you will have to ammend posts to the name of the post resource ( posts.post ): 
 ```
-  import Ember from 'ember';
+import Ember from 'ember';
 import config from './config/environment';
 
 var Router = Ember.Router.extend({
@@ -130,7 +131,7 @@ The third URL that we need is the one for listing the comments of a blogpost. 1G
 
          ember g route posts/post/comments
 
-Next we need to edit application router mappings to group and include _comments_ route under _posts.post_. Your router map should contain following  mappings:
+Next we need to edit application router mappings to group and include _comments_ route under _posts.post_. Your router map (file _exercise2/app/router.js_) should contain following  mappings:
 ```
 import Ember from 'ember';
 import config from './config/environment';
@@ -171,7 +172,7 @@ Now we need to edit the precreated template _exercise2/app/templates/posts/post/
 <hr>
 {{outlet}}
 ```
-Before we can test we need to change the link of the posts.title so that it will display the comments of the current post. Edit _app/templates/posts.hbs_:
+Before we can test we need to change the link of the posts.title so that it will display the comments of the current post. Edit _exercise2/app/templates/posts.hbs_:
 ```
           {{#link-to 'posts.post.comments' post}}
             {{post.title}} {{/link-to}}
