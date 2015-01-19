@@ -60,6 +60,10 @@ The Chrome Developer Tools === DevTools, are a set of web authoring and debuggin
 ##### 3.1.1 Ember Inspector
 The Ember Inspector is a plug-in for the Chrome developer tools that makes understanding and debugging of Ember.js application a snap. Please go and get it [here](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi?hl=en).
 
+Having the Ember inspector enabled in yur Chrome browser you should be able to see it within the Developer-tools. 
+
+[[images/Setup_Chrome_Ember_inspector]]
+
 Now you're ready to follow along with this tutorial.
 
 **Welcome!**
