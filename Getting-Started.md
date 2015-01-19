@@ -62,7 +62,7 @@ The Ember Inspector is a plug-in for the Chrome developer tools that makes under
 
 Having the Ember inspector enabled in yur Chrome browser you should be able to see it within the Developer-tools. 
 
-[[images/Setup_Chrome_Ember_inspector]]
+[[images/Setup_Chrome_Ember_inspector.png]]
 
 Now you're ready to follow along with this tutorial.
 
