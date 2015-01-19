@@ -1,7 +1,7 @@
 # Ember.js Tutorial
 
 * [Getting Started](Getting-Started)
-* [Ember Application Structure](Ember-Application)
+* [Ember Application Structure](Ember-Application-Structure)
 * [Exercise 1](Models-Fixtures-and-Adapters)
 * [Exercise 2](Routes-Templates-Controllers)
 * [Exercise 3](Page-Navigation)
