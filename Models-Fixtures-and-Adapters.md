@@ -82,7 +82,7 @@ To be able to inspect our BlogPost app, we need to start it. Issue following com
 Navigate to _http://localhost:4200_ an open DeveloperTools-Ember Inspector.
 Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 
-![](images/Exercise1_Inspect_post.png)
+[[images/Exercise1_Inspect_post.png]]
 
 ### 5. Create _comment_ model with ember-cli
 This step is very similar to step 2 where we created _post_ model. In this step you will create a new _comment_ model using ember-cli. Use guidelines in step 2 for your help.
@@ -174,6 +174,6 @@ You can do it by typing following into your DeveloperTools-Console:
 
 As the result you should be able to se the fixture data as on the picture below
 
-![](https://cloud.githubusercontent.com/assets/2729161/5678907/c45fd0ae-97f7-11e4-929a-5d5fd1ec3dc2.png)
+[[images/Exercise1_Inspect_data.png]]
 
 **Congratulations, now you have deserved a coffee break!!**
