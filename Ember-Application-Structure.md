@@ -6,7 +6,11 @@ To create a structure for the application we'll be building throughout this tuto
 
        ember new cadec-blog
 
-This command will create a folder called _cadec-blog_ and fill it with the initial structure and functionality for our cadec-blog application. Let's make sure that the application is runnable. Step into cadec-blog folder and run following:
+This command will create a folder called _cadec-blog_ and fill it with the initial structure and functionality for our cadec-blog application. 
+
+[[images/Setup_Ember_Project_structure.png]]
+
+Let's make sure that the application is runnable. Step into cadec-blog folder and run following:
 
        ember server
 
