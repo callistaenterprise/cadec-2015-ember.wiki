@@ -29,8 +29,7 @@ A model is a class that defines the properties and behavior of the data presente
 
 For our BlogPost application we will need to define three models that will be used to describe our Blog-post records.
 
-Open up a command prompt and step into _Exercise1_ directory. You should see following contents
-![](https://cloud.githubusercontent.com/assets/2729161/5646489/318b7a88-967d-11e4-8b0c-b220412c1958.png)
+Open up a command prompt and step into _Exercise1_ directory.
 
 To create a model with ember-cli is as simple as issuing following command 
 
@@ -83,7 +82,7 @@ To be able to inspect our BlogPost app, we need to start it. Issue following com
 Navigate to _http://localhost:4200_ an open DeveloperTools-Ember Inspector.
 Ensure that in-memory DataStore contains our newly created _post_ model/entity:
 
-![](https://cloud.githubusercontent.com/assets/2729161/5646523/94f8053c-967d-11e4-9fbb-222788166bbb.png)
+![](images/Exercise1_Inspect_post.png)
 
 ### 5. Create _comment_ model with ember-cli
 This step is very similar to step 2 where we created _post_ model. In this step you will create a new _comment_ model using ember-cli. Use guidelines in step 2 for your help.
