@@ -66,6 +66,7 @@ Every _route_ by convention should be backed by a corresponding template. When e
 
 Finally let's see our changes in the browser and make sure that all post.titles are listed on the url _http://localhost:4200/posts_.
 
+[[images/Exercise2_Posts_title_list.png]]
 
 ### 3. Generate route for URL _/posts/post_
 Another URL that we need is going to be _/posts/:id_ so let's generate a route to map the URL with. Issue following command:
@@ -126,6 +127,8 @@ export default Router;
 
 Finally, we are ready to test the change in the browser!
 
+[[images/Exercise2_Posts_body.png]]
+
 ### 3. Generate route for URL _/posts/post/comments_
 The third URL that we need is the one for listing the comments of a blogpost. 1Generate a new route and template for the comments URL: 
 
@@ -179,4 +182,4 @@ Before we can test we need to change the link of the posts.title so that it will
 ```
 Test and verify that you can see comments for a post like on the screen shot below
 
-![](https://cloud.githubusercontent.com/assets/2729161/5678663/01a44dbc-97f5-11e4-9fb0-503269944cd4.png)
+[[images/Exercise2_Posts_body_comments.png]]
