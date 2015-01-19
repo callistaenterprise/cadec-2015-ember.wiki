@@ -50,13 +50,6 @@ The Chrome Developer Tools === DevTools, are a set of web authoring and debuggin
 ##### 3.1.1 Ember Inspector
 The Ember Inspector is a plug-in for the Chrome developer tools that makes understanding and debugging of Ember.js application a snap. Please go and get it [here](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi?hl=en).
 
-### 4. Project structure
-To create a structure for the application we'll be building throughout this tutorial you can run:
-
-      $ ember new cadec-blog
-This will create a folder called cadec-blog with everything needed to start coding. Change directory into cadec-blog and run:
-
-       cadec-blog/ember server
-Now you should be able to visit http://localhost:4200 and see a very basic page — you're ready to follow along with this tutorial.
+Now you're ready to follow along with this tutorial.
 
 **Welcome!**
