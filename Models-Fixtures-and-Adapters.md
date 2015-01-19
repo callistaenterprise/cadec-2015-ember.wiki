@@ -16,8 +16,8 @@ Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-20
 Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
 
-     $ npm install
-     $ bower install
+       npm install
+       bower install
 
 As a result you will now see 2 new folders under your Exercise1: node_modules and bower_components
 
@@ -33,7 +33,7 @@ Open up a command prompt and step into _Exercise1_ directory.
 
 To create a model with ember-cli is as simple as issuing following command 
 
-     $ ember g model post
+       ember g model post
 
 With this command we are simply telling ember-cli that we want to use the predefined generator for model and and that we want to name the new model "post".
 
@@ -77,7 +77,7 @@ export default Post;
 ### 4. Inspect in Chrome with Ember Inspector
 To be able to inspect our BlogPost app, we need to start it. Issue following command in your command prompt:
 
-      $ exercise1/ember server
+        exercise1/ember server
 
 Navigate to _http://localhost:4200_ an open DeveloperTools-Ember Inspector.
 Ensure that in-memory DataStore contains our newly created _post_ model/entity:
@@ -150,7 +150,7 @@ Ember-data comes packaged with a RESTAdapter and FixtureAdapter. The FixtureAdap
 
 Let's create a fixture adapter for the entire application(we could do it for specific models as well) using ember-cli, you simply need to issue following command:
 
-      $ ember g adapter application
+        ember g adapter application
 
 You will find the newly created adapter under _exercise1/app/adapters/_
 
