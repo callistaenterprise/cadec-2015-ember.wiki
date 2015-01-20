@@ -344,7 +344,7 @@ open :
 exercise5/app/templates/login.hbs
 
 and paste over the file ( remove the outlet ):
-{{comp-login store}}
+{{comp-login store=store}}
 
 then it's time for us to see it in action! 
 open your browser and go to http://localhost:4200/login
