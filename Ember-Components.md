@@ -132,7 +132,7 @@ and replace the comment.date mustache with that of the date-time helper :
 
 Go back to your browser and add a comment, the date string will now reflect the time since the post was added :
 (a few seconds ago)
-
+[[images/Exercise4_DateFormat_helper.png]]
 
 ###5.2 Markdown helper
 We're now going to create a markdown helper which will apply markdown to the formatting of a blogg post.
