@@ -409,13 +409,14 @@ export default Ember.Controller.extend({
     // the below actions are sent by the login component
     loginSuccess : function(user){
       console.debug('loginSuccess : ' + user.get('username'));
-	  this.transitionToRoute('posts');
+      this.transitionToRoute('posts');
     },
     loginFailure : function(username){
       console.debug('loginFailure : ' + username);
     }
   }
 });
+
 ```
 
 #### SessionService and saving the user for a session
