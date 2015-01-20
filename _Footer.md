@@ -1,1 +1,687 @@
 Cadec 2015 - Ember.js Tutorial
+
+# ember tutorial 4
+
+In this exercise we will work throught the following :+1: 
+* Helpers - 	
+   * date-time
+   * markdown
+* Component - Login
+* Computed properties
+* SessionService to contain the current user
+* ammending the current user to any post or comment creation
+
+###5.1 Date-time helper
+It would be good to display the time of a comment, so first up lets add the date attribute to the comments view.
+open :
+
+`exercise5/app/templates/posts/post/comments.hbs`
+
+and ammend the following :
+`<br>(<small><em>{{comment.date}}</em></small>)`
+
+after the comment.body and before the end li, so the file should now look like :
+
+```
+<div class="page-header">
+  <h1>Comments</h1>
+</div>
+<ul class='comments'>
+  {{#each comment in model}}
+    <li class="alert alert-info">{{comment.body}}<br>(<small><em>{{comment.date}}</em></small>)</li>
+  {{/each}}
+</ul>
+<hr>
+{{#if isCommenting}}
+  <form>
+    <div class="form-group">
+      <label for="commentText">Comment :</label>
+      {{textarea value=commentText cols="50" rows="6" class="form-control" id="commentText"}}
+    </div>
+    <button {{action "post" this}} class="btn btn-default">Post</button>
+  </form>
+{{else}}
+  <button {{action "addComment" this}} class="btn btn-default">Add Comment</button>
+{{/if}}
+{{outlet}}
+```
+
+As you can see the date is kind of unformatted and slightly long for human consumption.
+Lets create a date-time helper so we can have the oppurtunity to use moments formatting.
+
+We're going to use ember generate to create a date-time helper.
+Go to the command line :
+```
+cd exercise5
+ember g helper DateTime
+```
+
+You should see the below, notice how ember uses - for camel case delimination :
+installing
+  create app/helpers/date-time.js
+installing
+  create tests/unit/helpers/date-time-test.js
+  
+Open :
+` exercise5/app/helpers/date-time.js `
+
+and paste the following into it :
+
+```
+import Ember from 'ember';
+/* global moment */
+
+export function dateTime(date, format) {
+  if (!date) {
+    return "";
+  }
+  if(!format || !(typeof format === 'string' || format instanceof String)){
+    return moment(date).format('YYYY-MM-DD');
+  } else if(format === 'fromTo'){
+    return moment(date).fromNow();
+  } else {
+    return moment(date).format(format);
+  }
+  return date;
+}
+
+export default Ember.Handlebars.makeBoundHelper(dateTime);
+
+```
+
+You can see that we're using moment to format the date and time.  Moment is being imported from the global namespace :
+/* global moment */
+becuase it's a none ecm6 library.  The dependency has already been setup but if you like you can take a look at exercise5/package.json and exercise5/bower.json to see how it's being included.
+
+Before we use the component lets create a test to verify it's functionality.
+Open :
+` exercise5/tests/unit/helpers/date-time-test.js `
+
+You can see that the default behaviour of the helper is return a formatted date of YYYY-MM-DD, lets test this with the following code :
+
+```
+import {
+  dateTime
+} from 'exercise5/helpers/date-time';
+
+module('DateTimeHelper');
+
+// Replace this with your real tests.
+test('it works', function() {
+  var d = new Date('2015-01-05T11:51:00');
+  var result = dateTime(d);
+  equal(result, '2015-01-05');
+});
+```
+
+then go to the command line making sure your in exercise5 :
+```
+ember test
+```
+
+You should see that the date time test passed!
+Try changing the date string in the constructor of Date to get the test to fail.
+
+Lets add the helper to our comments template and this time we'll use the fromNow format.
+open:
+`exercise5/app/templates/posts/post/comments.hbs`
+
+and replace the comment.date mustache with that of the date-time helper :
+
+```
+(<small><em>{{date-time comment.date "fromTo"}}</em></small>)
+````
+
+Go back to your browser and add a comment, the date string will now reflect the time since the post was added :
+(a few seconds ago)
+
+
+###5.2 Markdown helper
+We're now going to create a markdown helper which will apply markdown to the formatting of a blogg post.
+
+Lets create a MarkdownFormatter helper.
+Go to the terminal, make sure your in exercise5 and type the following :
+`ember g helper MarkdownFormatter`
+
+Once again the necessary dependencies have already been setup.
+
+Open your new helper :
+`exercise5/app/helpers/markdown-formatter.js`
+and paste the following :
+
+```
+import Ember from 'ember';
+/* global Showdown */
+export function markdownFormatter(input) {
+  var showdown = new Showdown.converter();
+  return new Ember.Handlebars.SafeString(showdown.makeHtml(input));
+}
+
+export default Ember.Handlebars.makeBoundHelper(markdownFormatter);
+
+```
+
+Lets edit the test to make sure it's going to actually do some formatting.
+
+Open :
+`exercise5/tests/unit/helpers/markdown-formatter-test.js`
+
+and paste the following :
+
+```
+import {
+  markdownFormatter
+  } from 'exercise5/helpers/markdown-formatter';
+
+module('MarkdownFormatterHelper');
+
+// Replace this with your real tests.
+test('it works', function() {
+  var result = markdownFormatter("###Heading");
+  equal(result.string, '<h3 id="heading">Heading</h3>');
+  ok(result);
+});
+
+```
+
+Go to the command line and run the tests :
+´ember test´
+
+The test should pass verificatio of which is seen by :
+
+ok 38 PhantomJS 1.9 - MarkdownFormatterHelper: it works
+
+Lets now edit our post template to use the markdown formatter :
+
+open:
+`exercise5/app/templates/posts/post.hbs`
+
+and replace the {{body}} property with :
+`{{markdown-formatter body}`
+
+Now go to the browser and edit or add a new blog post applying some markdown formatting e.g. 
+###Helpers are fun!
+
+You should see after clicking done you should see the markdown formatted blogg post ... wow! ...
+The other cool thing is that becuase of dowble bindings you should see the formatted blog appear below.
+
+I hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
+
+###5.3 Components
+Throughout the exercises you'v probably noticed that there's a User model which is connected to both the Post and Comments model.  Also, you may be wondering how we connect the User to a post or comment.
+In this stage we're going to create a LoginComponent which will encapsulate a simple login template with its backing component and also create a SessionService where we can keep the logged in user. The SessionService will be made available to all Routes and Controllers through DependencyInjection using an Intitialiser ..
+
+Create the component, open the terminal and cd into exercise5 then type :
+`ember g component comp-login`
+
+you should see that the following have been created :
+
+```
+installing
+  create app/components/comp-login.js
+  create app/templates/components/comp-login.hbs
+installing
+  create tests/unit/components/comp-login-test.js
+```
+
+####Login Components template
+
+Well add some basic html to our template for the component open :
+` exercise5/app/templates/components/comp-login.hbs`
+
+and paste the following :
+```
+<h2>Login</h2>
+<hr>
+<form>
+  <div class="form-group">
+    <label for="username">User name</label>
+    {{input value=loginVo.username type='text' class="form-control" id="login-username" placeholder="username"}}
+  </div>
+  <button {{action "login" this}} class="btn btn-default">Login</button>
+</form>
+<hr>
+```
+
+You can see that we have an action binding on the login button and a binding for the username on login text box.
+
+We need to create a Value Object to hold the model data of this component, it's a transient View model that we'll use to for the views state.
+
+If you create a new file directly in the : 
+`excerise5/app/models/login-vo.js`
+
+and paste the following:
+```
+import Ember from 'ember';
+
+export default Ember.Object.extend({
+  username : ''
+});
+```
+
+It just contains one property username.
+
+####Login compontents js file 
+
+The component file is an almgamation of a View and a Controller, and can contian actions and properties just like a controller.
+Lets open it up and paste some code to match our template.
+
+Open the component file :
+`exercise5/app/components/comp-login.js`
+
+and paste the following :
+
+```
+/**
+ * Created by stephenwhite on 20/01/15.
+ */
+import Ember from 'ember';
+
+export default Ember.Object.extend({
+  username : ''
+});
+
+```
+The model basically contians one property, which is username.  You might think it's a bit of an overkill to create a model for one property but this illustrates seperation.
+
+Lets open the exercise5/app/components/comp-login.js 
+
+and paste the following :
+
+```
+import Ember from 'ember';
+import LoginVo from 'exercise5/models/login-vo';
+
+export default Ember.Component.extend({
+  
+  userFound : true,
+  
+  model : {},
+
+  initVo : function(){
+      this.set('model', LoginVo.create({}));
+  }.on("init"),
+
+  actions :{
+    login: function(){
+      var self = this;
+      var loginModel = this.get('model');
+      var userName = loginModel.get('username');
+      // find user based on user name
+      this.store.find('user', {'username':userName}).then(
+        function(users){
+          if(users && users.get('length') > 0){
+            self.set('userFound', false);
+            // send a success event and pass in the user, users.objectAt(0)
+          } else {
+            // if not found send a failure event
+            self.set('userFound', false);
+          }
+        });
+    }
+  }
+});
+
+```
+
+You'll notice that the store is now a property, and will be passed in from the controller.
+The reason for this is that the component should be self contained and doesn't have a direct hook into the application resources.
+
+We're importing the login-vo model using an ecm6 import and then initialise it by listening to the init event of the component.
+Next is the login action, which retrieves the username from the login-vo and fires off a find on the user model.
+
+We now need to create a login route and template so we can display our component and also a controller to react on the components actions :
+
+```
+
+ember g route login
+ember g route logoff
+ember g controller login
+
+```
+
+The component needs to be added to the login template and will send events to it's enclosing controller which in our case is the LoginController.
+
+open :
+exercise5/app/templates/login.hbs
+
+and paste over the file ( remove the outlet ):
+{{comp-login store}}
+
+then it's time for us to see it in action! 
+open your browser and go to http://localhost:4200/login
+
+You should now see the login page.
+
+#### Component actions
+
+We need to set up actions that listen to the components default events in the login controller :
+* loginSuccess
+* loginFailure
+open :
+exercise5/app/controllers/login.js
+
+and paste in the following :
+```
+import Ember from 'ember';
+
+export default Ember.Controller.extend({
+  actions :{
+    // the below actions are sent by the login component
+    loginSuccess : function(user){
+      console.debug('loginSuccess : ' + user.get('username'));
+    },
+    loginFailure : function(username){
+      console.debug('loginFailure : ' + username);
+    }
+  }
+});
+```
+
+go back to the browser http://localhost:4200/login
+If you enter one of the known users : stephen, jonas, sedina, you should see that we get a loginSuccess message :
+loginSuccess : jonas
+
+try with something else and you should get :
+loginFailure : stephenXXXX
+
+We now have the component communicating back to the login controller.
+
+Lets update the login controller to redirect to posts if we get a success :
+
+```
+import Ember from 'ember';
+
+export default Ember.Controller.extend({
+  actions :{
+    // the below actions are sent by the login component
+    loginSuccess : function(user){
+      console.debug('loginSuccess : ' + user.get('username'));
+	  this.transitionToRoute('posts');
+    },
+    loginFailure : function(username){
+      console.debug('loginFailure : ' + username);
+    }
+  }
+});
+```
+
+#### SessionService and saving the user for a session
+We need a way of saving the current user for the applications client session.  This will enable us to attach a user to a post or comment plus show who's logged into the system.
+
+go to the terminal and issue the following :
+`ember g service session`
+
+this will create a service which we can use to place the current user, you should see the following :
+```
+installing
+  create app/initializers/session-service.js
+  create app/services/session.js
+installing
+  create tests/unit/services/session-test.js
+```
+
+Open : exercise5/app/initializers/session-service.js and paste the following :
+
+```
+import Ember from 'ember';
+
+export default Ember.Object.extend({
+  currentUser : null,
+  username : function(){
+    var currentUser = this.get('currentUser');
+    if(currentUser){
+      return currentUser.get('username');
+    } else {
+      return 'no current user, please login!';
+    }
+  }.property('currentUser'),
+  isLoggedIn : function(){
+    var currentUser = this.get('currentUser');
+    if(currentUser){
+      return true;
+    } else {
+      return false;
+    }
+  }.property('currentUser')
+});
+
+```
+
+We're basically creating a placeholder for the currentUser, plus computed properties for the username based on the currentUser and a computed property to check of the user isLoggedIn i.e. the currentUser isn't null.
+
+Now then, what we want is for this session to be present in all controllers and routes of which we're going to use the session-initialiser to achieve this.
+
+open : 
+exercise5/app/initializers/session-service.js
+
+and paste the following :
+```
+export function initialize(container, application) {
+  application.inject('route', 'session', 'service:session');
+  application.inject('controller', 'session', 'service:session');
+}
+
+export default {
+  name: 'session',
+    initialize: initialize
+};
+
+```
+
+We're just ammending the controller injection.
+
+We now have access to the current user in the session service and its property currentUser, lets set in the login controller.
+open :
+exercise5/app/controllers/login.js
+
+and paste :
+
+```
+import Ember from 'ember';
+
+export default Ember.Controller.extend({
+  actions :{
+    // the below actions are sent by the login component
+    loginSuccess : function(user){
+      console.debug('loginSuccess : ' + user.get('username'));
+      // if found then add that user to the session
+	  // after injection the session will show up as a property.
+      this.session.set('currentUser', user);
+      this.transitionToRoute('posts');
+    },
+    loginFailure : function(username){
+      console.debug('loginFailure : ' + username);
+	  this.session.set('currentUser', null);
+    }
+  }
+});
+```
+
+lets see if we can view the current user by adding the username to the partial header .
+
+open:
+exercise5/app/templates/p-header.hbs
+
+and paste :
+```
+<!-- Fixed navbar -->
+<div class="navbar navbar-default navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="#">Cadec Blog</a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li>{{#link-to 'posts'}}Posts{{/link-to}}</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        {{#if session.isLoggedIn}}
+          <li><p class="navbar-text"> Signed in as {{session.username}} </p></li>
+          <li>{{#link-to 'logoff'}}<i class="fa fa-power-off"></i> Log off{{/link-to}}</li>
+        {{else}}
+          <li><p class="navbar-text">{{session.username}}</p></li>
+          <li>{{#link-to 'login'}}<i class="fa fa-power-on"></i> Log In{{/link-to}}</li>
+        {{/if}}
+
+      </ul>
+    </div>
+    <!--/.nav-collapse -->
+  </div>
+</div>
+
+```
+
+You can see how the session properties are being exposed by bindings to the header template : 
+* {{session.username}}
+* {{#if session.isLoggedIn}}
+
+This is primarily a demonstration of computed properties which get re-calculated everytime its observing property changes, in our case currentUser.
+
+Fix the logoff route :
+When you click logoff you come back to a blank page lets add some logic to the logoff route to anull the session and redirect to the login.
+
+open : exercise5/app/routes/logoff.js
+
+and paste the following :
+```
+import Ember from 'ember';
+
+export default Ember.Route.extend({
+  beforeModel: function() {
+    this.session.set('currentUser', null);
+    this.transitionTo('login');
+  }
+});
+
+```
+
+Summary so far :
+* date-time helper
+* markdown helper
+* login - demonstrates a component
+* session service - demonstrates a session wide service that contains the current user.
+
+The final stage is to the currentUser to a new post and comment.
+
+#### Ammend currentUser to post and comment
+Open :
+exercise5/app/routes/posts/new.js
+
+paste the following :
+import Ember from 'ember';
+
+export default Ember.Route.extend({
+  model: function() {
+    return this.store.createRecord('post', {
+      title : '',
+      body: '',
+      user : this.session.get('currentUser')
+    });
+  }
+});
+
+and also for a comment :
+Open :
+exercise5/app/controllers/posts/post/comments.js
+
+paste the following :
+
+```
+import Ember from 'ember';
+
+export default Ember.ArrayController.extend({
+  // retrieve the post model
+  needs: "posts/post",
+  postModel: Ember.computed.alias("controllers.posts/post.model"),
+
+  // controlls the visibility of the comments text area
+  isCommenting : false,
+
+  commentText : '',
+  actions : {
+    post : function(){
+      var self = this;
+      var postModel = this.get('postModel');
+      var now = new Date();
+      var comment = self.store.createRecord('comment', {
+        body : self.get('commentText'),
+        date: now,
+        post: postModel,
+        user: this.session.get('currentUser')
+      });
+
+
+      comment.save().then(function(){
+        postModel.get('comments').then(function(comments){
+          comments.addObject(comment);
+          postModel.save().then(
+            function(){
+              self.set('commentText', '');
+              self.set('isCommenting', false);
+            },
+            function (error) {
+              console.log("API error occured - " + error.responseText);
+              alert("An error occured - REST API not available - Please try again");
+            });
+        });
+      }, function(err) {
+        console.log(err);
+      });
+
+    },
+    addComment : function(){
+      this.set('isCommenting', true);
+    }
+  }
+});
+
+```
+
+in both cases we're adding the session.currentUser to the post and comments model.
+
+
+Now we need to see the user for the comment
+Open :
+exercise5/app/templates/posts/post/comments.hbs
+
+paste :
+```
+<div class="page-header">
+  <h1>Comments</h1>
+</div>
+<ul class='comments'>
+  {{#each comment in model}}
+    <li class="alert alert-info"><small><em>{{comment.user.username}} says :</em></small><br>
+      {{comment.body}}<br>
+      (<small><em>{{date-time comment.date "fromTo"}}</em></small>)</li>
+  {{/each}}
+</ul>
+<hr>
+{{#if isCommenting}}
+  <form>
+    <div class="form-group">
+      <label for="commentText">Comment :</label>
+      {{textarea value=commentText cols="50" rows="6" class="form-control" id="commentText"}}
+    </div>
+    <button {{action "post" this}} class="btn btn-default">Post</button>
+  </form>
+{{else}}
+  <button {{action "addComment" this}} class="btn btn-default">Add Comment</button>
+{{/if}}
+{{outlet}}
+
+```
+
+
+At this point we now have a user connected to a post or comment once logged in.
+There's still lots more to do, namely redirecting if not logged in, a user crud etc ..
+Please feel free to spend some time going through this exercises material and continue with the application.
+
+
