@@ -198,6 +198,9 @@ and replace the {{body}} property with :
 `{{markdown-formatter body}`
 
 Now go to the browser and edit or add a new blog post applying some markdown formatting e.g. 
+
+[[images/Exercise4_Markdown_helper.png]]
+
 ###Helpers are fun!
 
 You should see after clicking done you should see the markdown formatted blogg post ... wow! ...
