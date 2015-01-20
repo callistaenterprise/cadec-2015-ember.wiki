@@ -234,11 +234,12 @@ and paste the following :
 <form>
   <div class="form-group">
     <label for="username">User name</label>
-    {{input value=loginVo.username type='text' class="form-control" id="login-username" placeholder="username"}}
+    {{input value=model.username type='text' class="form-control" id="login-username" placeholder="username"}}
   </div>
   <button {{action "login" this}} class="btn btn-default">Login</button>
 </form>
 <hr>
+
 ```
 
 You can see that we have an action binding on the login button and a binding for the username on login text box.
