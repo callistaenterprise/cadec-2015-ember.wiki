@@ -434,7 +434,7 @@ installing
   create tests/unit/services/session-test.js
 ```
 
-Open : exercise5/app/initializers/session-service.js and paste the following :
+Open : exercise5/app/services/session.js and paste the following :
 
 ```
 import Ember from 'ember';
