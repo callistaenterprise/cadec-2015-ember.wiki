@@ -584,6 +584,9 @@ Summary so far :
 
 The final stage is to the currentUser to a new post and comment.
 
+Observe!!! here we should add the step how to protect all resources with the application controller
+so that not-signed in visitor may not see the posts or similar
+
 #### Ammend currentUser to post and comment
 Open :
 exercise5/app/routes/posts/new.js
