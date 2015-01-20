@@ -574,7 +574,8 @@ export default Ember.Route.extend({
 });
 
 ```
-
+Test by browsing to http://localhost:4200/login, use one following users(sedina, jonas, stephen)
+[[images/Exercise4_Session_service.png]]
 Summary so far :
 * date-time helper
 * markdown helper
