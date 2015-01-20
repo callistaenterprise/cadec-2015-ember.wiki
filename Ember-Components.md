@@ -360,6 +360,8 @@ open your browser and go to http://localhost:4200/login
 
 You should now see the login page.
 
+[[images/Exercise4_Login_route_form.png]]
+
 #### Component actions
 
 We need to set up actions that listen to the components default events in the login controller :
