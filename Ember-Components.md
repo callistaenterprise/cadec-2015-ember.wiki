@@ -9,11 +9,11 @@ In this exercise we will work throught the following :+1:
 * SessionService to contain the current user
 * ammending the current user to any post or comment creation
 
-###5.1 Date-time helper
+###4.1 Date-time helper
 It would be good to display the time of a comment, so first up lets add the date attribute to the comments view.
 open :
 
-`exercise5/app/templates/posts/post/comments.hbs`
+`exercise4/app/templates/posts/post/comments.hbs`
 
 and ammend the following :
 `<br>(<small><em>{{comment.date}}</em></small>)`
@@ -50,7 +50,7 @@ Lets create a date-time helper so we can have the oppurtunity to use moments for
 We're going to use ember generate to create a date-time helper.
 Go to the command line :
 ```
-cd exercise5
+cd exercise4
 ember g helper DateTime
 ```
 
@@ -61,7 +61,7 @@ installing
   create tests/unit/helpers/date-time-test.js
   
 Open :
-` exercise5/app/helpers/date-time.js `
+` exercise4/app/helpers/date-time.js `
 
 and paste the following into it :
 
@@ -89,18 +89,18 @@ export default Ember.Handlebars.makeBoundHelper(dateTime);
 
 You can see that we're using moment to format the date and time.  Moment is being imported from the global namespace :
 /* global moment */
-becuase it's a none ecm6 library.  The dependency has already been setup but if you like you can take a look at exercise5/package.json and exercise5/bower.json to see how it's being included.
+becuase it's a none ecm6 library.  The dependency has already been setup but if you like you can take a look at exercise4/package.json and exercise4/bower.json to see how it's being included.
 
 Before we use the component lets create a test to verify it's functionality.
 Open :
-` exercise5/tests/unit/helpers/date-time-test.js `
+` exercise4/tests/unit/helpers/date-time-test.js `
 
 You can see that the default behaviour of the helper is return a formatted date of YYYY-MM-DD, lets test this with the following code :
 
 ```
 import {
   dateTime
-} from 'exercise5/helpers/date-time';
+} from 'exercise4/helpers/date-time';
 
 module('DateTimeHelper');
 
@@ -112,7 +112,7 @@ test('it works', function() {
 });
 ```
 
-then go to the command line making sure your in exercise5 :
+then go to the command line making sure your in exercise4 :
 ```
 ember test
 ```
@@ -122,7 +122,7 @@ Try changing the date string in the constructor of Date to get the test to fail.
 
 Lets add the helper to our comments template and this time we'll use the fromNow format.
 open:
-`exercise5/app/templates/posts/post/comments.hbs`
+`exercise4/app/templates/posts/post/comments.hbs`
 
 and replace the comment.date mustache with that of the date-time helper :
 
@@ -134,17 +134,17 @@ Go back to your browser and add a comment, the date string will now reflect the 
 (a few seconds ago)
 [[images/Exercise4_DateFormat_helper.png]]
 
-###5.2 Markdown helper
+###4.2 Markdown helper
 We're now going to create a markdown helper which will apply markdown to the formatting of a blogg post.
 
 Lets create a MarkdownFormatter helper.
-Go to the terminal, make sure your in exercise5 and type the following :
+Go to the terminal, make sure your in exercise4 and type the following :
 `ember g helper MarkdownFormatter`
 
 Once again the necessary dependencies have already been setup.
 
 Open your new helper :
-`exercise5/app/helpers/markdown-formatter.js`
+`exercise4/app/helpers/markdown-formatter.js`
 and paste the following :
 
 ```
@@ -162,14 +162,14 @@ export default Ember.Handlebars.makeBoundHelper(markdownFormatter);
 Lets edit the test to make sure it's going to actually do some formatting.
 
 Open :
-`exercise5/tests/unit/helpers/markdown-formatter-test.js`
+`exercise4/tests/unit/helpers/markdown-formatter-test.js`
 
 and paste the following :
 
 ```
 import {
   markdownFormatter
-  } from 'exercise5/helpers/markdown-formatter';
+  } from 'exercise4/helpers/markdown-formatter';
 
 module('MarkdownFormatterHelper');
 
@@ -192,7 +192,7 @@ ok 38 PhantomJS 1.9 - MarkdownFormatterHelper: it works
 Lets now edit our post template to use the markdown formatter :
 
 open:
-`exercise5/app/templates/posts/post.hbs`
+`exercise4/app/templates/posts/post.hbs`
 
 and replace the {{body}} property with :
 `{{markdown-formatter body}`
@@ -208,11 +208,11 @@ The other cool thing is that becuase of dowble bindings you should see the forma
 
 I hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
 
-###5.3 Components
+###4.3 Components
 Throughout the exercises you'v probably noticed that there's a User model which is connected to both the Post and Comments model.  Also, you may be wondering how we connect the User to a post or comment.
 In this stage we're going to create a LoginComponent which will encapsulate a simple login template with its backing component and also create a SessionService where we can keep the logged in user. The SessionService will be made available to all Routes and Controllers through DependencyInjection using an Intitialiser ..
 
-Create the component, open the terminal and cd into exercise5 then type :
+Create the component, open the terminal and cd into exercise4 then type :
 `ember g component comp-login`
 
 you should see that the following have been created :
@@ -228,7 +228,7 @@ installing
 ####Login Components template
 
 Well add some basic html to our template for the component open :
-` exercise5/app/templates/components/comp-login.hbs`
+` exercise4/app/templates/components/comp-login.hbs`
 
 and paste the following :
 ```
@@ -250,7 +250,7 @@ You can see that we have an action binding on the login button and a binding for
 We need to create a Value Object to hold the model data of this component, it's a transient View model that we'll use to for the views state.
 
 If you create a new file directly in the : 
-`excerise5/app/models/login-vo.js`
+`excerise4/app/models/login-vo.js`
 
 and paste the following:
 ```
@@ -269,7 +269,7 @@ The component file is an almgamation of a View and a Controller, and can contian
 Lets open it up and paste some code to match our template.
 
 Open the component file :
-`exercise5/app/components/comp-login.js`
+`exercise4/app/components/comp-login.js`
 
 and paste the following :
 
@@ -286,7 +286,7 @@ export default Ember.Object.extend({
 ```
 The model basically contians one property, which is username.  You might think it's a bit of an overkill to create a model for one property but this illustrates seperation.
 
-Lets open the exercise5/app/components/comp-login.js 
+Lets open the exercise4/app/components/comp-login.js 
 
 and paste the following :
 
@@ -353,7 +353,7 @@ ember g controller login
 The component needs to be added to the login template and will send events to it's enclosing controller which in our case is the LoginController.
 
 open :
-exercise5/app/templates/login.hbs
+exercise4/app/templates/login.hbs
 
 and paste over the file ( remove the outlet ):
 {{comp-login store=store}}
@@ -371,7 +371,7 @@ We need to set up actions that listen to the components default events in the lo
 * loginSuccess
 * loginFailure
 open :
-exercise5/app/controllers/login.js
+exercise4/app/controllers/login.js
 
 and paste in the following :
 ```
@@ -434,7 +434,7 @@ installing
   create tests/unit/services/session-test.js
 ```
 
-Open : exercise5/app/services/session.js and paste the following :
+Open : exercise4/app/services/session.js and paste the following :
 
 ```
 import Ember from 'ember';
@@ -466,7 +466,7 @@ We're basically creating a placeholder for the currentUser, plus computed proper
 Now then, what we want is for this session to be present in all controllers and routes of which we're going to use the session-initialiser to achieve this.
 
 open : 
-exercise5/app/initializers/session-service.js
+exercise4/app/initializers/session-service.js
 
 and paste the following :
 ```
@@ -486,7 +486,7 @@ We're just ammending the controller injection.
 
 We now have access to the current user in the session service and its property currentUser, lets set in the login controller.
 open :
-exercise5/app/controllers/login.js
+exercise4/app/controllers/login.js
 
 and paste :
 
@@ -514,7 +514,7 @@ export default Ember.Controller.extend({
 lets see if we can view the current user by adding the username to the partial header .
 
 open:
-exercise5/app/templates/p-header.hbs
+exercise4/app/templates/p-header.hbs
 
 and paste :
 ```
@@ -560,7 +560,7 @@ This is primarily a demonstration of computed properties which get re-calculated
 Fix the logoff route :
 When you click logoff you come back to a blank page lets add some logic to the logoff route to anull the session and redirect to the login.
 
-open : exercise5/app/routes/logoff.js
+open : exercise4/app/routes/logoff.js
 
 and paste the following :
 ```
@@ -589,7 +589,7 @@ so that not-signed in visitor may not see the posts or similar
 
 #### Ammend currentUser to post and comment
 Open :
-exercise5/app/routes/posts/new.js
+exercise4/app/routes/posts/new.js
 
 paste the following :
 import Ember from 'ember';
@@ -606,7 +606,7 @@ export default Ember.Route.extend({
 
 and also for a comment :
 Open :
-exercise5/app/controllers/posts/post/comments.js
+exercise4/app/controllers/posts/post/comments.js
 
 paste the following :
 
@@ -666,7 +666,7 @@ in both cases we're adding the session.currentUser to the post and comments mode
 
 Now we need to see the user for the comment
 Open :
-exercise5/app/templates/posts/post/comments.hbs
+exercise4/app/templates/posts/post/comments.hbs
 
 paste :
 ```
