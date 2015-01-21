@@ -65,7 +65,7 @@ after the `{{comment.body}}` and before the end `</li>`, so the file should now 
 As you can see the date is kind of unformatted and slightly long for human consumption.
 [[images/Exercise4_Unformatted_date.png]]
 
-Lets create a date-time helper so we can have the opportunity to use [momentjs](http://momentjs.com/) formatting.
+Let's create a date-time helper so we can have the opportunity to use [momentjs](http://momentjs.com/) formatting.
 
 We're going to use _ember-cli_ to generate a date-time helper. Go to the command line and issue following commands:
 ```
@@ -73,7 +73,7 @@ cd exercise4
 ember g helper DateTime
 ```
 
-You should see the below, notice how ember uses **-**for camel case delimitation :
+You should see the below, notice how ember uses "-" for camel case delimitation :
 ```
 installing
   create app/helpers/date-time.js
@@ -105,14 +105,15 @@ export default Ember.Handlebars.makeBoundHelper(dateTime);
 ```
 
 You can see that we're using [momentjs](http://momentjs.com/) to format the date and time.  Momentjs is being imported from the global namespace :
-/* global moment */
-becuase it's a none ecm6 library.  The dependency has already been setup but if you like you can take a look at exercise4/package.json and exercise4/bower.json to see how it's being included.
+`/* global moment */`
+becuase it's a none ES6 library.  
+The dependency has already been setup but if you like you can take a look at _exercise4/package.json_ and _exercise4/bower.json_ to see how it's being included.
 
-Before we use the component lets create a test to verify it's functionality.
-Open :
-` exercise4/tests/unit/helpers/date-time-test.js `
+Before we use the _date-time_ helper let's create a test to verify it's functionality. 
 
-You can see that the default behaviour of the helper is return a formatted date of YYYY-MM-DD, lets test this with the following code :
+Open _exercise4/tests/unit/helpers/date-time-test.js_
+
+You can see that the default behaviour of the helper is to return a date with following format _YYYY-MM-DD_. Let's test this with the following code:
 
 ```
 import {
@@ -129,19 +130,18 @@ test('it works', function() {
 });
 ```
 
-then go to the command line making sure your in exercise4 :
+Now go to the command line(make sure you are in _exercise4_ folder) and issue following command:
 ```
 ember test
+
 ```
 
-You should see that the date time test passed!
+As the result you should see that the _date-time_ test passed!
 Try changing the date string in the constructor of Date to get the test to fail.
 
-Lets add the helper to our comments template and this time we'll use the fromNow format.
-open:
-`exercise4/app/templates/posts/post/comments.hbs`
+Now we are ready to add the _date-time_ helper to our comments template, and this time we'll use the _fromNow_ format. Open _exercise4/app/templates/posts/post/comments.hbs_
 
-and replace the comment.date mustache with that of the date-time helper :
+and replace the `{{comment.date}}`mustache with that of the _date-time_ helper :
 
 ```
 (<small><em>{{date-time comment.date "fromTo"}}</em></small>)
