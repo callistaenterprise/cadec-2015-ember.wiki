@@ -152,22 +152,20 @@ and replace the `{{comment.date}}` mustache with that of the _date-time_ helper 
 (<small><em>{{date-time comment.date "fromTo"}}</em></small>)
 ````
 
-Go back to your browser and add a comment, the date string will now reflect the time since the post was added :
+Go to your browser and add a comment for a post, the date string will now reflect the time since the post was added :
 (a few seconds ago)
 [[images/Exercise4_DateFormat_helper.png]]
 
-### 4 Markdown helper
-We're now going to create a markdown helper which will apply markdown to the formatting of a blogg post.
+### 4. _Markdown_ helper
+We're now going to create a _markdown_ helper which will apply markdown to the formatting of a blogg post.
 
-Lets create a MarkdownFormatter helper.
-Go to the terminal, make sure your in exercise4 and type the following :
+#### 4.1 Create _MarkdownFormatter_ helper
+Let's create a MarkdownFormatter helper.
+Go to the terminal(make sure your in exercise4) and issue following command:
 `ember g helper MarkdownFormatter`
 
 Once again the necessary dependencies have already been setup.
-
-Open your new helper :
-`exercise4/app/helpers/markdown-formatter.js`
-and paste the following :
+Open your new helper _exercise4/app/helpers/markdown-formatter.js_ and amend it as follows:
 
 ```
 import Ember from 'ember';
@@ -181,12 +179,9 @@ export default Ember.Handlebars.makeBoundHelper(markdownFormatter);
 
 ```
 
-Lets edit the test to make sure it's going to actually do some formatting.
-
-Open :
-`exercise4/tests/unit/helpers/markdown-formatter-test.js`
-
-and paste the following :
+#### 4.2 Add unit-test for _MarkdownFormatter_ helper
+Let's edit the test to make sure it's going to actually do some formatting.
+Open _exercise4/tests/unit/helpers/markdown-formatter-test.js_ and amend as follows:
 
 ```
 import {
@@ -203,34 +198,29 @@ test('it works', function() {
 });
 
 ```
-
-Go to the command line and run the tests :
+Go to the command line and run the tests:
 ´ember test´
 
-The test should pass verificatio of which is seen by :
+The test should pass verification of which is seen by :
 
-ok 38 PhantomJS 1.9 - MarkdownFormatterHelper: it works
+`ok 38 PhantomJS 1.9 - MarkdownFormatterHelper: it works``
 
-Lets now edit our post template to use the markdown formatter :
+#### 4.3 Use _MarkdownFormatter_ helper
+Lets now edit our _post_ template to use the markdown formatter. Open _exercise4/app/templates/posts/post.hbs_
 
-open:
-`exercise4/app/templates/posts/post.hbs`
-
-and replace the {{body}} property with :
+and replace the `{{body}}` property with :
 `{{markdown-formatter body}`
 
 Now go to the browser and edit or add a new blog post applying some markdown formatting e.g. 
 
 [[images/Exercise4_Markdown_helper.png]]
 
-###Helpers are fun!
+After clicking done you should see the markdown formatted blogg post ... wow! ...
+The other cool thing is that because of double bindings you can immediately see the formatted blog appear below.
 
-You should see after clicking done you should see the markdown formatted blogg post ... wow! ...
-The other cool thing is that becuase of dowble bindings you should see the formatted blog appear below.
+We hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
 
-I hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
-
-###4.3 Components
+### 5. Components
 Throughout the exercises you'v probably noticed that there's a User model which is connected to both the Post and Comments model.  Also, you may be wondering how we connect the User to a post or comment.
 In this stage we're going to create a LoginComponent which will encapsulate a simple login template with its backing component and also create a SessionService where we can keep the logged in user. The SessionService will be made available to all Routes and Controllers through DependencyInjection using an Intitialiser ..
 
