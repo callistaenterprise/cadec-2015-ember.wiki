@@ -560,18 +560,9 @@ Test by browsing to _http://localhost:4200/login_, use one following users(sedin
 [[images/Exercise4_Session_service.png]]
 
 
-
-The final stage is to the currentUser to a new post and comment.
-
-Observe!!! here we should add the step how to protect all resources with the application controller
-so that not-signed in visitor may not see the posts or similar
-
------------------------
-####  Ammend currentUser to post and comment
-Open :
-exercise4/app/routes/posts/new.js
-
-paste the following :
+### 7. Amend currentUser to post and comment
+Open _exercise4/app/routes/posts/new.js_ and amend it like follows:
+```
 import Ember from 'ember';
 
 export default Ember.Route.extend({
@@ -583,13 +574,8 @@ export default Ember.Route.extend({
     });
   }
 });
-
-and also for a comment :
-Open :
-exercise4/app/controllers/posts/post/comments.js
-
-paste the following :
-
+```
+Open _exercise4/app/controllers/posts/post/comments.js_ and amend it like follows:
 ```
 import Ember from 'ember';
 
@@ -598,7 +584,7 @@ export default Ember.ArrayController.extend({
   needs: "posts/post",
   postModel: Ember.computed.alias("controllers.posts/post.model"),
 
-  // controlls the visibility of the comments text area
+  // controls the visibility of the comments text area
   isCommenting : false,
 
   commentText : '',
@@ -641,14 +627,10 @@ export default Ember.ArrayController.extend({
 
 ```
 
-in both cases we're adding the session.currentUser to the post and comments model.
+In both cases we'v added the session.currentUser to the post and comments model.
 
-
-Now we need to see the user for the comment
-Open :
-exercise4/app/templates/posts/post/comments.hbs
-
-paste :
+Now we want to see the user for the comment.
+Open _exercise4/app/templates/posts/post/comments.hbs_ and amend it like follows:
 ```
 <div class="page-header">
   <h1>Comments</h1>
@@ -677,6 +659,9 @@ paste :
 ```
 
 
-At this point we now have a user connected to a post or comment once logged in.
+At this point we have a user connected to a post or comment once logged in.
 There's still lots more to do, namely redirecting if not logged in, a user crud etc ..
-Please feel free to spend some time going through this exercises material and continue with the application.
+
+--------------
+Observe!!! here we should add the step how to protect all resources with the application controller
+so that not-signed in visitor may not see the posts or similar
