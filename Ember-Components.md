@@ -606,5 +606,5 @@ Let's test this in the browser. Open a new session and try to browse to _http://
 
 
 -------------------------------------------------
-There is so much more we can do to in our app like connecting the currentUser with new posts and comments etc..
-You can find these features and a lot more in the final implementation, please check [bloggs-app]()
+There is so much more we can do to refine our app like connecting the currentUser with new posts and comments etc..
+You can find these features and a lot more in the final implementation, please check out [bloggs-app](https://github.com/callistaenterprise/cadec-2015-ember/tree/master/bloggs-app)
