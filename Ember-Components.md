@@ -31,6 +31,7 @@ Now you are ready to start the ember application:
           ember server
 
 ### 3. Date-time helper
+#### 3.1 Display _comment_ date property
 It would be good to display the time of a comment, so first up lets add the date attribute to the comments view.
 Open _exercise4/app/templates/posts/post/comments.hbs_ and add the following :
 
@@ -65,6 +66,7 @@ after the `{{comment.body}}` and before the end `</li>`, so the file should now 
 As you can see the date is kind of unformatted and slightly long for human consumption.
 [[images/Exercise4_Unformatted_date.png]]
 
+#### 3.2 Create _date_time_ helper
 Let's create a date-time helper so we can have the opportunity to use [momentjs](http://momentjs.com/) formatting.
 
 We're going to use _ember-cli_ to generate a date-time helper. Go to the command line and issue following commands:
@@ -109,6 +111,8 @@ You can see that we're using [momentjs](http://momentjs.com/) to format the date
 becuase it's a none ES6 library.  
 The dependency has already been setup but if you like you can take a look at _exercise4/package.json_ and _exercise4/bower.json_ to see how it's being included.
 
+#### 3.2 Add unit-test for _date_time_ helper
+
 Before we use the _date-time_ helper let's create a test to verify it's functionality. 
 
 Open _exercise4/tests/unit/helpers/date-time-test.js_
@@ -139,9 +143,10 @@ ember test
 As the result you should see that the _date-time_ test passed!
 Try changing the date string in the constructor of Date to get the test to fail.
 
+#### 3.3 Use _date_time_ helper for date formatting
 Now we are ready to add the _date-time_ helper to our comments template, and this time we'll use the _fromNow_ format. Open _exercise4/app/templates/posts/post/comments.hbs_
 
-and replace the `{{comment.date}}`mustache with that of the _date-time_ helper :
+and replace the `{{comment.date}}` mustache with that of the _date-time_ helper :
 
 ```
 (<small><em>{{date-time comment.date "fromTo"}}</em></small>)
@@ -151,7 +156,7 @@ Go back to your browser and add a comment, the date string will now reflect the 
 (a few seconds ago)
 [[images/Exercise4_DateFormat_helper.png]]
 
-###4.2 Markdown helper
+### 4 Markdown helper
 We're now going to create a markdown helper which will apply markdown to the formatting of a blogg post.
 
 Lets create a MarkdownFormatter helper.
