@@ -1,9 +1,11 @@
 ## Exercise 4 - The Goal
 In this exercise you will become familiar with following parts of Ember: 
  1. Handlebars helpers - by creating a date-time -and a markdown helper
- 2. Components - by creating a login component
- 3. Computed properties
- 4. Services - by creating a session service to contain the current user of the blogg-app
+ 2. Unittests - by adding unittests for date-time -and markdown helpers
+ 3. Components - by creating a login component
+ 4. Computed properties
+ 5. Services - by creating a session service to contain the current user of the blogg-app
+
 In other words we have a lot to do so let's get started right away.
 
 **Proceed by following the steps below.**
