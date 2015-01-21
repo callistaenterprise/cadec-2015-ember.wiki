@@ -1,7 +1,7 @@
 ## Exercise 3 - The Goal
 In this exercise you will become more familiar with routing, controllers (and their actions) partial templates and finally the RestAdapter for communicating to the rest api by removing the fixture adapter.
 
-Proceed by following the steps below.
+**Proceed by following the steps below.**
 
 ### 1. Get the **code** from Github
 By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise3**
