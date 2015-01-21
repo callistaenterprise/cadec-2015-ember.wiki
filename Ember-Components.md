@@ -34,7 +34,7 @@ Open _exercise4/app/templates/posts/post/comments.hbs_ and add the following :
 
 `<br>(<small><em>{{comment.date}}</em></small>)`
 
-after the _comment.body_ and before the end _li_, so the file should now look like:
+after the `{{comment.body}}` and before the end `</li>`, so the file should now look like:
 
 ```
 <div class="page-header">
@@ -61,26 +61,23 @@ after the _comment.body_ and before the end _li_, so the file should now look li
 ```
 
 As you can see the date is kind of unformatted and slightly long for human consumption.
-Lets create a date-time helper so we can have the opportunity to use (momentjs)<http://momentjs.com/> formatting.
+Lets create a date-time helper so we can have the opportunity to use [momentjs](http://momentjs.com/) formatting.
 
-We're going to use ember generate to create a date-time helper.
-Go to the command line :
+We're going to use _ember-cli_ to generate a date-time helper. Go to the command line and issue following commands:
 ```
 cd exercise4
 ember g helper DateTime
 ```
 
-You should see the below, notice how ember uses - for camel case delimination :
+You should see the below, notice how ember uses **-**for camel case delimitation :
+```
 installing
   create app/helpers/date-time.js
 installing
   create tests/unit/helpers/date-time-test.js
-  
-Open :
-` exercise4/app/helpers/date-time.js `
+``` 
 
-and paste the following into it :
-
+Open _exercise4/app/helpers/date-time.js_ and paste the following into it:
 ```
 import Ember from 'ember';
 /* global moment */
@@ -103,7 +100,7 @@ export default Ember.Handlebars.makeBoundHelper(dateTime);
 
 ```
 
-You can see that we're using moment to format the date and time.  Moment is being imported from the global namespace :
+You can see that we're using [momentjs](http://momentjs.com/) to format the date and time.  Momentjs is being imported from the global namespace :
 /* global moment */
 becuase it's a none ecm6 library.  The dependency has already been setup but if you like you can take a look at exercise4/package.json and exercise4/bower.json to see how it's being included.
 
