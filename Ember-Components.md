@@ -63,6 +63,8 @@ after the `{{comment.body}}` and before the end `</li>`, so the file should now 
 ```
 
 As you can see the date is kind of unformatted and slightly long for human consumption.
+[[images/Exercise4_Unformatted_date.png]]
+
 Lets create a date-time helper so we can have the opportunity to use [momentjs](http://momentjs.com/) formatting.
 
 We're going to use _ember-cli_ to generate a date-time helper. Go to the command line and issue following commands:
