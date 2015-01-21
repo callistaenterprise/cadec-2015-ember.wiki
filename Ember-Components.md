@@ -221,10 +221,11 @@ The other cool thing is that because of double bindings you can immediately see 
 We hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
 
 ### 5. Components
-Throughout the exercises you'v probably noticed that there's a User model which is connected to both the Post and Comments model.  Also, you may be wondering how we connect the User to a post or comment.
-In this stage we're going to create a LoginComponent which will encapsulate a simple login template with its backing component and also create a SessionService where we can keep the logged in user. The SessionService will be made available to all Routes and Controllers through DependencyInjection using an Intitialiser ..
+Throughout the exercises you'v probably noticed that there's a _user_ model which is connected to both the _post_ and_comment_ model.  
+In this stage we're going to create a _LoginComponent_ which will encapsulate a simple login template with it's backing component.
 
-Create the component, open the terminal and cd into exercise4 then type :
+#### 5.1 Create _comp-login_ component
+Create the component(make sure you ar in exercise4) by issuing following command:
 `ember g component comp-login`
 
 you should see that the following have been created :
@@ -237,12 +238,10 @@ installing
   create tests/unit/components/comp-login-test.js
 ```
 
-####Login Components template
+##### 5.1.1 Edit Login components template
 
-Well add some basic html to our template for the component open :
-` exercise4/app/templates/components/comp-login.hbs`
-
-and paste the following :
+We will  add some basic html to our template for the component. 
+Open _exercise4/app/templates/components/comp-login.hbs_ and amend as follows:
 ```
 <h2>Login</h2>
 <hr>
@@ -254,17 +253,14 @@ and paste the following :
   <button {{action "login" this}} class="btn btn-default">Login</button>
 </form>
 <hr>
-
 ```
 
 You can see that we have an action binding on the login button and a binding for the username on login text box.
 
 We need to create a Value Object to hold the model data of this component, it's a transient View model that we'll use to for the views state.
 
-If you create a new file directly in the : 
-`excerise4/app/models/login-vo.js`
-
-and paste the following:
+Create a new file _login-vo.js_ in following folder: _excerise4/app/models/_
+Edit _excerise4/app/models/login-vo.js_ as follows:
 ```
 import Ember from 'ember';
 
@@ -272,36 +268,15 @@ export default Ember.Object.extend({
   username : ''
 });
 ```
+The model basically contains one property, which is _username_.  
+You might think it's a bit of an overkill to create a model for one property but this illustrates separation.
 
-It just contains one property username.
+##### 5.1.2 Edit login components js file 
 
-####Login compontents js file 
+The component file is an ###almgamation of a View and a Controller##. It contins actions and properties just like a controller.
+Let's open it up and add some code to match the component's template.
 
-The component file is an almgamation of a View and a Controller, and can contian actions and properties just like a controller.
-Lets open it up and paste some code to match our template.
-
-Open the component file :
-`exercise4/app/components/comp-login.js`
-
-and paste the following :
-
-```
-/**
- * Created by stephenwhite on 20/01/15.
- */
-import Ember from 'ember';
-
-export default Ember.Object.extend({
-  username : ''
-});
-
-```
-The model basically contians one property, which is username.  You might think it's a bit of an overkill to create a model for one property but this illustrates seperation.
-
-Lets open the exercise4/app/components/comp-login.js 
-
-and paste the following :
-
+Open the component file _exercise4/app/components/comp-login.js_ and amend as follows:
 ```
 import Ember from 'ember';
 import LoginVo from 'exercise4/models/login-vo';
@@ -349,29 +324,26 @@ export default Ember.Component.extend({
 You'll notice that the store is now a property, and will be passed in from the controller.
 The reason for this is that the component should be self contained and doesn't have a direct hook into the application resources.
 
-We're importing the login-vo model using an ecm6 import and then initialise it by listening to the init event of the component.
-Next is the login action, which retrieves the username from the login-vo and fires off a find on the user model.
+We're importing the `login-vo` model using an ES6 `import` and then initialise it by listening to the init event of the component.
+Next is the login action, which retrieves the `username` from the `login-vo` and fires off a find on the user model.
 
-We now need to create a login route and template so we can display our component and also a controller to react on the components actions :
+#### 5.2  Use login component
+We now need to create a _login_ and _logoff_ routes with corresponding templates so that we can use our _login_ component created in the previous step. The component needs to be added to the login template and will send events to it's enclosing controller which in our case will be the LoginController.
 
+Let's create the routes and the controller(make sure that you are in exercise4) by issuing following commands:
 ```
-
 ember g route login
 ember g route logoff
 ember g controller login
 
 ```
 
-The component needs to be added to the login template and will send events to it's enclosing controller which in our case is the LoginController.
-
-open :
-exercise4/app/templates/login.hbs
-
-and paste over the file ( remove the outlet ):
+Open _exercise4/app/templates/login.hbs_ and paste over the file (remove the outlet):
+```
 {{comp-login store=store}}
-
-then it's time for us to see it in action! 
-open your browser and go to http://localhost:4200/login
+```
+Now it's time for us to see it in action! 
+Open your browser and go to _http://localhost:4200/login_
 
 You should now see the login page.
 
