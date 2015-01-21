@@ -402,10 +402,10 @@ Finally we are ready to test in the browser.
 Visit URL _http://localhost:4200/login_ and login as one of the existing users: stephen, jonas or sedina.
 Clicking on the _Login_ button should redirect you to the _/posts_ URL.
 
-#### 6. Services
+### 6. Services
 We need a way of saving the current user for the applications client session.  This will enable us to attach a user to a post or comment plus show who's logged into the system.
 
-##### 6.1 Create SessionService
+#### 6.1 Create SessionService
 Go to the terminal and issue the following command:
 `ember g service session`
 
@@ -469,8 +469,9 @@ export default {
 We're just amending the controller injection.
 We now have access to the current user in the session service and its property currentUser.
 
-##### 6.2 Use SessionService
-Let's use the service from the _login_ controller.
+#### 6.2 Use service
+##### 6.2.1 Use service from a controller
+Let's use the session service from the _login_ controller.
 
 Open _exercise4/app/controllers/login.js_ and edit it as follows::
 
@@ -494,8 +495,8 @@ export default Ember.Controller.extend({
   }
 });
 ```
-##### 6.2.1 Use SessionService from header template
-We want to display the current user in the header template, so for that we will use SessionService.
+##### 6.2.2 Use service from a template
+We want to display the current user in the header template, so for that we will use session service.
 
 Open _exercise4/app/templates/p-header.hbs_  and paste:
 ```
@@ -538,7 +539,7 @@ You can see how the session properties are being exposed by bindings to the head
 
 This is primarily a demonstration of computed properties which get re-calculated every time its observing property changes, in our case _currentUser_.
 
-##### 6.2.2 Use SessionService from logoff route
+##### 6.2.3 Use service from a route
 When you click logoff you will be redirected to a blank page. 
 Let's add some logic to the logoff route to annul the session and redirect to the _/login_ instead.
 
@@ -558,18 +559,15 @@ Test by browsing to _http://localhost:4200/login_, use one following users(sedin
 
 [[images/Exercise4_Session_service.png]]
 
-Summary so far :
-* date-time helper
-* markdown helper
-* login - demonstrates a component
-* session service - demonstrates a session wide service that contains the current user.
+
 
 The final stage is to the currentUser to a new post and comment.
 
 Observe!!! here we should add the step how to protect all resources with the application controller
 so that not-signed in visitor may not see the posts or similar
 
-#### Ammend currentUser to post and comment
+-----------------------
+####  Ammend currentUser to post and comment
 Open :
 exercise4/app/routes/posts/new.js
 
