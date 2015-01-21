@@ -400,15 +400,16 @@ export default Ember.Controller.extend({
 ```
 Finally we are ready to test in the browser.  
 Visit URL _http://localhost:4200/login_ and login as one of the existing users: stephen, jonas or sedina.
-Clicking on the _Login_ button should redirect you to the _/posts_ URL and display the logged in user in the top-right corner.
+Clicking on the _Login_ button should redirect you to the _/posts_ URL.
 
-#### SessionService and saving the user for a session
+#### 6. Services
 We need a way of saving the current user for the applications client session.  This will enable us to attach a user to a post or comment plus show who's logged into the system.
 
-go to the terminal and issue the following :
+##### 6.1 Create SessionService
+Go to the terminal and issue the following command:
 `ember g service session`
 
-this will create a service which we can use to place the current user, you should see the following :
+As the result you should see the following :
 ```
 installing
   create app/initializers/session-service.js
@@ -417,7 +418,9 @@ installing
   create tests/unit/services/session-test.js
 ```
 
-Open : exercise4/app/services/session.js and paste the following :
+Now we have a SessionService which we can use to place the current user. 
+
+Open _exercise4/app/services/session.js_ and edit it as follows:
 
 ```
 import Ember from 'ember';
@@ -444,14 +447,12 @@ export default Ember.Object.extend({
 
 ```
 
-We're basically creating a placeholder for the currentUser, plus computed properties for the username based on the currentUser and a computed property to check of the user isLoggedIn i.e. the currentUser isn't null.
+We're basically creating a placeholder for the currentUser, plus computed properties for the username based on the currentUser and a computed property to check if the user isLoggedIn i.e. the currentUser isn't null.
 
+##### 6.1.1 Reveal SessionService for controllers and routes
 Now then, what we want is for this session to be present in all controllers and routes of which we're going to use the session-initialiser to achieve this.
 
-open : 
-exercise4/app/initializers/session-service.js
-
-and paste the following :
+Open _exercise4/app/initializers/session-service.js_ and edit it as follows:
 ```
 export function initialize(container, application) {
   application.inject('route', 'session', 'service:session');
@@ -465,13 +466,13 @@ export default {
 
 ```
 
-We're just ammending the controller injection.
+We're just amending the controller injection.
+We now have access to the current user in the session service and its property currentUser.
 
-We now have access to the current user in the session service and its property currentUser, lets set in the login controller.
-open :
-exercise4/app/controllers/login.js
+##### 6.2 Use SessionService
+Let's use the service from the _login_ controller.
 
-and paste :
+Open _exercise4/app/controllers/login.js_ and edit it as follows::
 
 ```
 import Ember from 'ember';
@@ -493,13 +494,10 @@ export default Ember.Controller.extend({
   }
 });
 ```
+##### 6.2.1 Use SessionService from header template
+We want to display the current user in the header template, so for that we will use SessionService.
 
-lets see if we can view the current user by adding the username to the partial header .
-
-open:
-exercise4/app/templates/p-header.hbs
-
-and paste :
+Open _exercise4/app/templates/p-header.hbs_  and paste:
 ```
 <!-- Fixed navbar -->
 <div class="navbar navbar-default navbar-fixed-top" role="navigation">
@@ -534,18 +532,17 @@ and paste :
 
 ```
 
-You can see how the session properties are being exposed by bindings to the header template : 
+You can see how the session properties are being exposed by bindings to the header template: 
 * {{session.username}}
 * {{#if session.isLoggedIn}}
 
-This is primarily a demonstration of computed properties which get re-calculated everytime its observing property changes, in our case currentUser.
+This is primarily a demonstration of computed properties which get re-calculated every time its observing property changes, in our case _currentUser_.
 
-Fix the logoff route :
-When you click logoff you come back to a blank page lets add some logic to the logoff route to anull the session and redirect to the login.
+##### 6.2.2 Use SessionService from logoff route
+When you click logoff you will be redirected to a blank page. 
+Let's add some logic to the logoff route to annul the session and redirect to the _/login_ instead.
 
-open : exercise4/app/routes/logoff.js
-
-and paste the following :
+Open _exercise4/app/routes/logoff.js_ and paste the following :
 ```
 import Ember from 'ember';
 
@@ -557,8 +554,10 @@ export default Ember.Route.extend({
 });
 
 ```
-Test by browsing to http://localhost:4200/login, use one following users(sedina, jonas, stephen)
+Test by browsing to _http://localhost:4200/login_, use one following users(sedina, jonas, stephen).
+
 [[images/Exercise4_Session_service.png]]
+
 Summary so far :
 * date-time helper
 * markdown helper
