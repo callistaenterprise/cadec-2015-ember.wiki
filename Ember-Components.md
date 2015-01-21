@@ -28,16 +28,13 @@ Now you are ready to start the ember application:
 
           ember server
 
-###1. Date-time helper
+### 3. Date-time helper
 It would be good to display the time of a comment, so first up lets add the date attribute to the comments view.
-open :
+Open _exercise4/app/templates/posts/post/comments.hbs_ and add the following :
 
-`exercise4/app/templates/posts/post/comments.hbs`
-
-and ammend the following :
 `<br>(<small><em>{{comment.date}}</em></small>)`
 
-after the comment.body and before the end li, so the file should now look like :
+after the _comment.body_ and before the end _li_, so the file should now look like:
 
 ```
 <div class="page-header">
@@ -64,7 +61,7 @@ after the comment.body and before the end li, so the file should now look like :
 ```
 
 As you can see the date is kind of unformatted and slightly long for human consumption.
-Lets create a date-time helper so we can have the oppurtunity to use moments formatting.
+Lets create a date-time helper so we can have the opportunity to use (momentjs)<http://momentjs.com/> formatting.
 
 We're going to use ember generate to create a date-time helper.
 Go to the command line :
