@@ -560,108 +560,51 @@ Test by browsing to _http://localhost:4200/login_, use one following users(sedin
 [[images/Exercise4_Session_service.png]]
 
 
-### 7. Amend currentUser to post and comment
-Open _exercise4/app/routes/posts/new.js_ and amend it like follows:
+### 7. Force login for all URLs
+Let's pretend that we want the currentUser to always be logged on, in other words we need to check the _session.currentUser_ for all routes in our app.
+We would do that simply by extending the behaviour of the _application_ controller.
+Let's create the application controller, we do that by issuing command:
+`ember g controller application`
+
+Now we can extend the default behaviour of the controller.
+Open _exercise4/app/controllers/application.js_ and amend it as follows:
 ```
 import Ember from 'ember';
 
-export default Ember.Route.extend({
-  model: function() {
-    return this.store.createRecord('post', {
-      title : '',
-      body: '',
-      user : this.session.get('currentUser')
-    });
-  }
-});
-```
-Open _exercise4/app/controllers/posts/post/comments.js_ and amend it like follows:
-```
-import Ember from 'ember';
-
-export default Ember.ArrayController.extend({
-  // retrieve the post model
-  needs: "posts/post",
-  postModel: Ember.computed.alias("controllers.posts/post.model"),
-
-  // controls the visibility of the comments text area
-  isCommenting : false,
-
-  commentText : '',
-  actions : {
-    post : function(){
-      var self = this;
-      var postModel = this.get('postModel');
-      var now = new Date();
-      var comment = self.store.createRecord('comment', {
-        body : self.get('commentText'),
-        date: now,
-        post: postModel,
-        user: this.session.get('currentUser')
-      });
-
-
-      comment.save().then(function(){
-        postModel.get('comments').then(function(comments){
-          comments.addObject(comment);
-          postModel.save().then(
-            function(){
-              self.set('commentText', '');
-              self.set('isCommenting', false);
-            },
-            function (error) {
-              console.log("API error occured - " + error.responseText);
-              alert("An error occured - REST API not available - Please try again");
-            });
-        });
-      }, function(err) {
-        console.log(err);
-      });
-
-    },
-    addComment : function(){
-      this.set('isCommenting', true);
+export default Ember.Controller.extend({
+  _isLoggedIn : false,
+  isLoggedIn : function(){
+    var currentUser = this.session.get('currentUser');
+    if(currentUser){
+      this.set('_isLoggedIn', true);
+    } else {
+      this.set('_isLoggedIn', false);
     }
-  }
+    return this.get('_isLoggedIn');
+  }.property('session.currentUser'),
+  username : function(){
+    var currentUser = this.session.get('currentUser');
+    if(currentUser){
+      return currentUser.get('username');
+    } else {
+      return 'Please sign in!';
+    }
+  }.property('session.currentUser', 'session.currentUser.username'),
+
+  currentPathDidChange: function() {
+    var path = this.get('currentPath');
+    if(path && path.indexOf('login') === -1 ){
+      if(!this.get('isLoggedIn')){
+        this.transitionToRoute('login');
+      }
+    }
+  }.observes('currentPath')
 });
-
 ```
-
-In both cases we'v added the session.currentUser to the post and comments model.
-
-Now we want to see the user for the comment.
-Open _exercise4/app/templates/posts/post/comments.hbs_ and amend it like follows:
-```
-<div class="page-header">
-  <h1>Comments</h1>
-</div>
-<ul class='comments'>
-  {{#each comment in model}}
-    <li class="alert alert-info"><small><em>{{comment.user.username}} says :</em></small><br>
-      {{comment.body}}<br>
-      (<small><em>{{date-time comment.date "fromTo"}}</em></small>)</li>
-  {{/each}}
-</ul>
-<hr>
-{{#if isCommenting}}
-  <form>
-    <div class="form-group">
-      <label for="commentText">Comment :</label>
-      {{textarea value=commentText cols="50" rows="6" class="form-control" id="commentText"}}
-    </div>
-    <button {{action "post" this}} class="btn btn-default">Post</button>
-  </form>
-{{else}}
-  <button {{action "addComment" this}} class="btn btn-default">Add Comment</button>
-{{/if}}
-{{outlet}}
-
-```
+Now we have logic in place to observe all the routes and enforce the user to log in.
+Let's test this in the browser. Open a new session and try to browse to _http://localhost:4200/posts_, you should be redirected to the _/login_ URL.
 
 
-At this point we have a user connected to a post or comment once logged in.
-There's still lots more to do, namely redirecting if not logged in, a user crud etc ..
-
---------------
-Observe!!! here we should add the step how to protect all resources with the application controller
-so that not-signed in visitor may not see the posts or similar
+-------------------------------------------------
+There is so much more we can do to in our app like connecting the currentUser with new posts and comments etc..
+You can find these features and a lot more in the final implementation, please check [bloggs-app]()
