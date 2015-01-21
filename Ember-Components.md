@@ -1,15 +1,34 @@
-# ember tutorial 4
+## Exercise 4 - The Goal
+In this exercise you will become familiar with following parts of Ember: 
+ 1. Handlebars helpers - by creating a date-time -and a markdown helper
+ 2. Components - by creating a login component
+ 3. Computed properties
+ 4. Services - by creating a session service to contain the current user of the blogg-app
+In other words we have a lot to do so let's get started right away.
 
-In this exercise we will work throught the following :+1: 
-* Helpers - 	
-   * date-time
-   * markdown
-* Component - Login
-* Computed properties
-* SessionService to contain the current user
-* ammending the current user to any post or comment creation
+**Proceed by following the steps below.**
 
-###4.1 Date-time helper
+### 1. Get the **code** from Github
+By downloading the code from our Github repository you will get all the exercises. In this part of the tutorial we will be working on **Exercise4**
+
+You can get the code either by running _git clone ..._ OR by downloading the ZIP.
+
+Github URL is: [cadec-2015-ember](https://github.com/callistaenterprise/cadec-2015-ember)
+
+### 2. Install Node and Bower dependencies
+Before continuing with the exercise you must get all the needed dependencies for our new Ember app. 
+Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
+     
+       cd exercise4
+       npm install
+       bower install
+
+As a result you will now see 2 new folders under your Exercise4: node_modules and bower_components
+Now you are ready to start the ember application:
+
+          ember server
+
+###1. Date-time helper
 It would be good to display the time of a comment, so first up lets add the date attribute to the comments view.
 open :
 
