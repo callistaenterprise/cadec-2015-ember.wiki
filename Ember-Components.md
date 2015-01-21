@@ -349,15 +349,12 @@ You should now see the login page.
 
 [[images/Exercise4_Login_route_form.png]]
 
-#### Component actions
-
-We need to set up actions that listen to the components default events in the login controller :
+#### 5.3 Listen to events fired by login component
+We need to set up actions that listen to the components default events:
 * loginSuccess
 * loginFailure
-open :
-exercise4/app/controllers/login.js
-
-and paste in the following :
+Because we are using the component on the _/login_ route the appropriate controller for these actions is _LoginController_.
+Open _exercise4/app/controllers/login.js_ and edit it as follows:
 ```
 import Ember from 'ember';
 
@@ -374,15 +371,14 @@ export default Ember.Controller.extend({
 });
 ```
 
-go back to the browser http://localhost:4200/login
-If you enter one of the known users : stephen, jonas, sedina, you should see that we get a loginSuccess message :
-loginSuccess : jonas
+Now go to the browser visit following URL _http://localhost:4200/login_.
+If you enter one of the known users(stephen,jonas or sedina) you should see that we get a _loginSuccess_ message in the browser console:
+_loginSuccess : stephen_
 
 try with something else and you should get :
-loginFailure : stephenXXXX
+_loginFailure : YYYYY_
 
-We now have the component communicating back to the login controller.
-
+We now have the component communicating back to the controller.
 Lets update the login controller to redirect to posts if we get a success :
 
 ```
