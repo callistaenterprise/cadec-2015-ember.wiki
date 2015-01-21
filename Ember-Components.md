@@ -353,7 +353,7 @@ You should now see the login page.
 We need to set up actions that listen to the components default events:
 * loginSuccess
 * loginFailure
-Because we are using the component on the _/login_ route the appropriate controller for these actions is _LoginController_.
+Because we are using the component on the URL _/login_ the appropriate controller for these actions is _LoginController_.
 Open _exercise4/app/controllers/login.js_ and edit it as follows:
 ```
 import Ember from 'ember';
@@ -372,14 +372,14 @@ export default Ember.Controller.extend({
 ```
 
 Now go to the browser visit following URL _http://localhost:4200/login_.
-If you enter one of the known users(stephen,jonas or sedina) you should see that we get a _loginSuccess_ message in the browser console:
-_loginSuccess : stephen_
 
-try with something else and you should get :
-_loginFailure : YYYYY_
+If you enter one of the known users(stephen,jonas or sedina) you should see that we get a _loginSuccess_ message in the browser console.
+
+Try with something else and you should get _loginFailure_.
 
 We now have the component communicating back to the controller.
-Lets update the login controller to redirect to posts if we get a success :
+Let's update the login controller to redirect to route _posts_ if we get a _loginSuccess_.
+Open _exercise4/app/controllers/login.js_ and edit it as follows:
 
 ```
 import Ember from 'ember';
@@ -398,6 +398,9 @@ export default Ember.Controller.extend({
 });
 
 ```
+Finally we are ready to test in the browser.  
+Visit URL _http://localhost:4200/login_ and login as one of the existing users: stephen, jonas or sedina.
+Clicking on the _Login_ button should redirect you to the _/posts_ URL and display the logged in user in the top-right corner.
 
 #### SessionService and saving the user for a session
 We need a way of saving the current user for the applications client session.  This will enable us to attach a user to a post or comment plus show who's logged into the system.
