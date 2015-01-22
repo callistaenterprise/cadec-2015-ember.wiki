@@ -409,7 +409,7 @@ We need a way of saving the current user for the applications client session.  T
 Go to the terminal and issue the following command:
 `ember g service session`
 
-As the result you should see the following :
+You should see the following :
 ```
 installing
   create app/initializers/session-service.js
@@ -447,10 +447,10 @@ export default Ember.Object.extend({
 
 ```
 
-We're basically creating a placeholder for the currentUser, plus computed properties for the username based on the currentUser and a computed property to check if the user isLoggedIn i.e. the currentUser isn't null.
+We're basically creating a placeholder for the currentUser, plus computed properties for the username based on the currentUser and a computed property to check if the user isLoggedIn i.e. the currentUser isn't null.  A computed property is a function that ember treats as a property.  It is updated as soon as the properties it listens on ( currentUser ) changes.  You can read more about computed properties on embers site but we hope this will give you a brief glimpse.
 
 ##### 6.1.1 Reveal SessionService for controllers and routes
-Now then, what we want is for this session to be present in all controllers and routes of which we're going to use the session-initialiser to achieve this.
+Now then, what we want is for this session to be present in all controllers and routes.  We're going to use the session-initialiser to achieve this.
 
 Open _exercise4/app/initializers/session-service.js_ and edit it as follows:
 ```
@@ -466,7 +466,7 @@ export default {
 
 ```
 
-We're just amending the controller injection.
+We're just amending the controller injection by injecting the session into all controllers.  It's important to note that one can be selective with where you want to inject a service or any other component.
 We now have access to the current user in the session service and its property currentUser.
 
 #### 6.2 Use service
@@ -496,7 +496,7 @@ export default Ember.Controller.extend({
 });
 ```
 ##### 6.2.2 Use service from a template
-We want to display the current user in the header template, so for that we will use session service.
+We want to display the current user in the header template, for this we will use the session service.
 
 Open _exercise4/app/templates/p-header.hbs_  and paste:
 ```
@@ -555,7 +555,7 @@ export default Ember.Route.extend({
 });
 
 ```
-Test by browsing to _http://localhost:4200/login_, use one following users(sedina, jonas, stephen).
+Test by browsing to _http://localhost:4200/login_, use one of the known users(sedina, jonas, stephen).
 
 [[images/Exercise4_Session_service.png]]
 
