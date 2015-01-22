@@ -39,7 +39,7 @@ installing
 ```
 
 Now open the main router _exercise3/app/router.js_. 
-You should see that a new sub route has been ammended to the routing map :
+You should see that a new sub route has been amended to the routing map :
 
 ```
 import Ember from 'ember';
