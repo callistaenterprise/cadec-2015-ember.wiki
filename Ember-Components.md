@@ -228,7 +228,7 @@ In this stage we're going to create a _LoginComponent_ which will encapsulate a 
 Create the component(make sure you ar in exercise4) by issuing following command:
 `ember g component comp-login`
 
-you should see that the following have been created :
+you should see that the following has been created :
 
 ```
 installing
@@ -255,11 +255,11 @@ Open _exercise4/app/templates/components/comp-login.hbs_ and amend as follows:
 <hr>
 ```
 
-You can see that we have an action binding on the login button and a binding for the username on login text box.
+You can see that we have an action binding on the login button and a value binding for the username on the login text box.
 
-We need to create a Value Object to hold the model data of this component, it's a transient View model that we'll use to for the views state.
+We need to create a Value Object to hold the model data of this component, it's a transient View model that we'll use to relay the views state.
 
-Create a new file _login-vo.js_ in following folder: _excerise4/app/models/_
+Create a new file _login-vo.js_ in the following folder: _excerise4/app/models/_
 Edit _excerise4/app/models/login-vo.js_ as follows:
 ```
 import Ember from 'ember';
@@ -269,11 +269,11 @@ export default Ember.Object.extend({
 });
 ```
 The model basically contains one property, which is _username_.  
-You might think it's a bit of an overkill to create a model for one property but this illustrates separation.
+You might think it's a bit of an overkill to create a model for one property but this illustrates separation and the importance of not cluttering your controllers/components!!.
 
 ##### 5.1.2 Edit login components js file 
 
-The component file is an ###almgamation of a View and a Controller##. It contins actions and properties just like a controller.
+The component file is an ##amalgamation of a View and a Controller##. It contins actions and properties just like a controller.
 Let's open it up and add some code to match the component's template.
 
 Open the component file _exercise4/app/components/comp-login.js_ and amend as follows:
