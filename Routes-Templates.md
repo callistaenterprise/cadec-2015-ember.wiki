@@ -182,6 +182,18 @@ Before we can test we need to change the link of the posts.title so that it will
           {{#link-to 'posts.post.comments' post}}
             {{post.title}} {{/link-to}}
 ```
+
+And then finally we need to make sure the comments route returns the correct comment models. Edit _exercise2/app/routes/posts/post/comments.js_
+```
+import Ember from 'ember';
+
+export default Ember.Route.extend({
+  model: function() {
+    var postModel = this.modelFor('posts.post');
+    return postModel.get('comments');
+  }
+});
+```
 Test and verify that you can see comments for a post like on the screen shot below
 
 [[images/Exercise2_Posts_body_comments.png]]
