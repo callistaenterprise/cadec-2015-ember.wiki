@@ -27,7 +27,7 @@ Our main URL will be _/posts_ so let's generate a route to map the URL with. Iss
  
          ember g resource posts
 
-Now we need to bind the _posts_ route with the _post_ model. Change _exercise2/app/routes/posts.js_ by adding following:
+Now we need to bind the _posts_ route with the _post_ model. Change _exercise2/app/routes/posts.js_ by adding following within extend({ ... }):
 
         model: function() {
           return this.store.find('post');
