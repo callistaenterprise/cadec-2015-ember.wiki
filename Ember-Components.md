@@ -221,7 +221,7 @@ The other cool thing is that because of double bindings you can immediately see 
 We hope this section gives you a brief encounter of helpers and their power to help organise complex code that can be re-usable in a simple testable fashion.
 
 ### 5. Components
-Throughout the exercises you'v probably noticed that there's a _user_ model which is connected to both the _post_ and_comment_ model.  
+Throughout the exercises you'v probably noticed that there's a _user_ model which is connected to both the _post_ and _comment_ model.  
 In this stage we're going to create a _LoginComponent_ which will encapsulate a simple login template with it's backing component.
 
 #### 5.1 Create _comp-login_ component
