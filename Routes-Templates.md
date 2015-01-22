@@ -23,7 +23,7 @@ Now you are ready to start the ember application:
       ember server
 
 ### 3. Generate resource/route for URL _/posts_
-Our main URL will be _/posts_ so let's generate a route to map the URL with. Issue following command:
+Our main URL will be _/posts_ so let's generate a route to map the URL with. Issue following command and make sure not to overwrite the posts model ( answer N ):
  
          ember g resource posts
 
