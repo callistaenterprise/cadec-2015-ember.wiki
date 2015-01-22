@@ -64,6 +64,17 @@ Having the Ember inspector enabled in yur Chrome browser you should be able to s
 
 [[images/Setup_Chrome_Ember_inspector.png]]
 
+### 4. MongoDB
+MongoDB is an open-source document database, and the leading NoSQL database. In this tutorial we will use MonogoDB for persistence within our REST back-end.
+
+Download and install MongoDB for your operating system from [here](http://docs.mongodb.org/manual/installation/).
+
+Verify your installation by running following command:
+
+       mongod
+
+
+
 Now you're ready to follow along with this tutorial.
 
 **Welcome!**
