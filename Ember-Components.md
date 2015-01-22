@@ -273,7 +273,7 @@ You might think it's a bit of an overkill to create a model for one property but
 
 ##### 5.1.2 Edit login components js file 
 
-The component file is an ##amalgamation of a View and a Controller##. It contins actions and properties just like a controller.
+The component file is a **amalgamation of a View and a Controller**. It contains actions and properties just like a controller.
 Let's open it up and add some code to match the component's template.
 
 Open the component file _exercise4/app/components/comp-login.js_ and amend as follows:
@@ -292,9 +292,9 @@ export default Ember.Component.extend({
 
   // events
   success : 'loginSuccess',
-
   failure : 'loginFailure',
 
+  // initialiser, listens to the init event.
   initVo : function(){
     this.set('model', LoginVo.create({}));
   }.on("init"),
@@ -321,14 +321,14 @@ export default Ember.Component.extend({
 
 ```
 
-You'll notice that the store is now a property, and will be passed in from the controller.
+You'll notice that the store is now a property, and will be passed in from the controller via the handlebars tag.
 The reason for this is that the component should be self contained and doesn't have a direct hook into the application resources.
 
-We're importing the `login-vo` model using an ES6 `import` and then initialise it by listening to the init event of the component.
-Next is the login action, which retrieves the `username` from the `login-vo` and fires off a find on the user model.
+We're importing the `login-vo` model using an ES6 `import` , we then initialise it by listening to the init event of the component.
+Next is the login action, which retrieves the `username` from the `login-vo` and fires off a find on the store for a user model.
 
 #### 5.2  Use login component
-We now need to create a _login_ and _logoff_ routes with corresponding templates so that we can use our _login_ component created in the previous step. The component needs to be added to the login template and will send events to it's enclosing controller which in our case will be the LoginController.
+We now need to create some routes : _login_ and _logoff_ with corresponding templates so that we can use our _login_ component created in the previous step. The component needs to be added to the login template and will send events to it's enclosing controller which in our case will be the LoginController.
 
 Let's create the routes and the controller(make sure that you are in exercise4) by issuing following commands:
 ```
@@ -349,7 +349,7 @@ You should now see the login page.
 
 [[images/Exercise4_Login_route_form.png]]
 
-#### 5.3 Listen to events fired by login component
+#### 5.3 Listen to events fired by the login component
 We need to set up actions that listen to the components default events:
 * loginSuccess
 * loginFailure
@@ -371,7 +371,7 @@ export default Ember.Controller.extend({
 });
 ```
 
-Now go to the browser visit following URL _http://localhost:4200/login_.
+Now go to the browser and visit the following URL _http://localhost:4200/login_.
 
 If you enter one of the known users(stephen,jonas or sedina) you should see that we get a _loginSuccess_ message in the browser console.
 
@@ -399,7 +399,7 @@ export default Ember.Controller.extend({
 
 ```
 Finally we are ready to test in the browser.  
-Visit URL _http://localhost:4200/login_ and login as one of the existing users: stephen, jonas or sedina.
+Visit URL _http://localhost:4200/login_ and log in as one of the existing users: stephen, jonas or sedina.
 Clicking on the _Login_ button should redirect you to the _/posts_ URL.
 
 ### 6. Services
