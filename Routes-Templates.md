@@ -73,6 +73,8 @@ Another URL that we need is going to be _/posts/:id_ so let's generate a route t
 
         ember g route posts/post --type resource --path :post_id
 
+Make sure that the router has the correct nested name for posts/post route: open exercise2/router.js and make sure the resource route has the name **posts.post** not just **post!**.
+
 Now we need to bind the _posts/post_ route with the _post_ model _by id_. Change _exercise2/app/routes/posts/post.js_ by adding following:
 
         model: function(params) {
