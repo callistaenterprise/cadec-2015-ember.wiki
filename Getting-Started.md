@@ -74,6 +74,10 @@ Verify your installation by running following command:
        mongod
 
 
+### 5. Text editor and/or IDE
+All you need for this tutorial is a good text editor or your favourite IDE for web development. 
+Our favourite IDEs are IntelliJ or WebStorm. 
+If you are not using/having one of those then we recommend following text editor: [Atom](https://atom.io/)
 
 Now you're ready to follow along with this tutorial.
 
