@@ -219,7 +219,7 @@ Lets go ahead and create the _Add comment_ button and a _comments_ controller.  
 
 `ember g controller posts/post/comments`
 
-Open _exercise3/app/controllers/posts/post/comments_ change controller type to ArrayController ( it contains an array of comments !):
+Open _exercise3/app/controllers/posts/post/comments.js_ change controller type to ArrayController ( it contains an array of comments !):
 
 ```
 export default Ember.ArrayController.extend({
