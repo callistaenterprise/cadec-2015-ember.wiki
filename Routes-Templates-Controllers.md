@@ -366,7 +366,8 @@ We have added handler that will cover the actions of the edit button, although i
 
 We'll create a partial template that includes the post form, which we can share between the new post and edit post.
 To create the partial template run following command:
-`ember g template posts/p-edit`
+
+    ember g template posts/p-edit
 
 Open _exercise3/app/templates/posts/p-edit.hbs_ and paste the following :
 ```
