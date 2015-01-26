@@ -47,6 +47,23 @@ Verify your installation by running:
 
      bower --help
 
+##### 1.3.1 Bower behind a proxy
+Bower has the same problem as npm/node when run behind a corporate firewall.  As a result you will probably need to set proxy settings to enable Bower to reach the internet of which there are a number of variants.  
+* first try just setting the following environmnet vars :
+   * SET HTTP_PROXY=http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport
+   * SET HTTPS_PROXY=http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport
+* You may also need to set up git to use https instead of ssh and your proxy :
+  * git config --global url."http://".insteadOf git://
+  * git config --global http.proxy http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport
+  * git config --global https.proxy http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport
+* And finally if your still having problems then you may need to edit your .bowerrc files for each project with the following :
+```
+{
+    "proxy":"http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport",
+    "https-proxy":"http://<yourusername>:<yourpassword>@yourproxyserver:yourproxyport"
+}
+```
+
 ### 2. Git
 Git is a free and open source distributed version control system. During this tutorial you will need Git for following reasons: to get code from our Github repository and to be able to run Bower. 
 Download and install Git for your operating system from [here](http://git-scm.com/).
