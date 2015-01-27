@@ -16,4 +16,4 @@ Presentation | Theory for Data Store and Models| 10 min
 Presentation | Theory for Routes, Templates and Controllers| 10 min
 [Exercise2](Routes-Templates) | [Routes and Templates](Routes-Templates)| 15 min
 [Exercise3](Routes-Templates-Controllers) | [Routes, templates, Controllers and RESTAdapter](Routes-Templates-Controllers)| 30 min
-[Presentation and Exercise4] | Theory Ember Components, Services, Handlebars helpers, Computed properties | 30 min
+[Presentation and Exercise4](Ember-Components) | [Ember Components, Services, Handlebars helpers, Computed properties](Ember-Components)| 30 min
