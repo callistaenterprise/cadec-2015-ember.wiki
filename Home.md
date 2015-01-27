@@ -14,7 +14,7 @@ Presentation | Theory for Data Store and Models| 10 min
 [Exercise1](Models-Fixtures-and-Adapters) | [Data Store === Fixture Adapter Models and Fixtures](Models-Fixtures-and-Adapters)| 15 min
 -------- | COFFEE BREAK | 10 min
 Presentation | Theory for Routes, Templates and Controllers| 10 min
-Exercise2 | Routes, Templates and Controllers(first visualisation of data in the view)| 15 min
-Exercise3 | Create Post and Comments(Controllers, Page transition, Routing etc.  observe! switch here to REST API)| 30 min
+[Exercise2](Routes-Templates) | [Routes and Templates](Routes-Templates)| 15 min
+[Exercise3](test) | [Routes, templates, Controllers and RESTAdapter](test)| 30 min
 Presentation| Theory Ember Components, Services, Handlebars helpers, Computed properties | 10 min
 Exercise4 | Create helpers, login-component, session service | 30 min
