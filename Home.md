@@ -15,6 +15,5 @@ Presentation | Theory for Data Store and Models| 10 min
 -------- | COFFEE BREAK | 10 min
 Presentation | Theory for Routes, Templates and Controllers| 10 min
 [Exercise2](Routes-Templates) | [Routes and Templates](Routes-Templates)| 15 min
-[Exercise3](test) | [Routes, templates, Controllers and RESTAdapter](test)| 30 min
-Presentation| Theory Ember Components, Services, Handlebars helpers, Computed properties | 10 min
-Exercise4 | Create helpers, login-component, session service | 30 min
+[Exercise3](Routes-Templates-Controllers) | [Routes, templates, Controllers and RESTAdapter](Routes-Templates-Controllers)| 30 min
+[Presentation and Exercise4] | Theory Ember Components, Services, Handlebars helpers, Computed properties | 30 min
