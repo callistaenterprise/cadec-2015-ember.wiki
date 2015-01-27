@@ -4,6 +4,7 @@ Welcome to the Ember tutorial wiki!
 
 
 ## Agenda
+
 Activity | Description | Duration
 -------|-------------|---------
 Presentation | Introduction(Background theory) | 15 min
