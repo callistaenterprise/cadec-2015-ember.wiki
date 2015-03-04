@@ -17,8 +17,7 @@ Before continuing with the exercise you must get all the needed dependencies for
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
        
        cd exercise1
-       npm install
-       bower install
+       ember install
 
 As a result you will now see 2 new folders under your exercise1: node_modules and bower_components
 
