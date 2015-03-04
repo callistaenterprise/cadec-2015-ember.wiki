@@ -22,8 +22,7 @@ Before continuing with the exercise you must get all the needed dependencies for
 Assuming that npm proxy settings are properly configured, you should be able to issue following commands with success:
      
        cd exercise4
-       npm install
-       bower install
+       ember install
 
 As a result you will now see 2 new folders under your Exercise4: node_modules and bower_components
 Now you are ready to start the ember application:
